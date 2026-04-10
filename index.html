@@ -913,26 +913,89 @@
     
     <!-- JavaScript -->
     <script>
-        // Mobile menu toggle
+        // Mobile menu functionality
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.createElement('div');
-        mobileMenu.className = 'fixed inset-0 bg-white z-40 flex flex-col items-center justify-center space-y-8 md:hidden';
+        mobileMenu.className = 'fixed inset-0 bg-black/50 z-40 hidden md:hidden';
         mobileMenu.innerHTML = `
-            <a href="#inicio" class="text-2xl text-gray-700 hover:text-primary transition">Inicio</a>
-            <a href="#cursos" class="text-2xl text-gray-700 hover:text-primary transition">Cursos</a>
-            <a href="#tecnologias" class="text-2xl text-gray-700 hover:text-primary transition">Tecnologías</a>
-            <a href="#acerca" class="text-2xl text-gray-700 hover:text-primary transition">Acerca</a>
-            <button class="text-gray-500 hover:text-gray-700">
-                <i class="fas fa-times text-2xl"></i>
-            </button>
+            <div class="fixed right-0 top-0 h-full w-64 bg-white shadow-xl">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-lg font-bold text-dark">Menú</h3>
+                        <button id="close-menu-btn" class="text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <nav class="space-y-4">
+                        <a href="#inicio" class="block text-gray-700 hover:text-primary transition py-2 mobile-menu-link">
+                            <i class="fas fa-home mr-2"></i>Inicio
+                        </a>
+                        <a href="#cursos" class="block text-gray-700 hover:text-primary transition py-2 mobile-menu-link">
+                            <i class="fas fa-book mr-2"></i>Cursos
+                        </a>
+                        <a href="#tecnologias" class="block text-gray-700 hover:text-primary transition py-2 mobile-menu-link">
+                            <i class="fas fa-laptop-code mr-2"></i>Tecnologías
+                        </a>
+                        <a href="#acerca" class="block text-gray-700 hover:text-primary transition py-2 mobile-menu-link">
+                            <i class="fas fa-user mr-2"></i>Acerca
+                        </a>
+                    </nav>
+                </div>
+            </div>
         `;
         
+        let isMenuOpen = false;
+        
         mobileMenuBtn.addEventListener('click', () => {
-            document.body.appendChild(mobileMenu);
+            if (!isMenuOpen) {
+                document.body.appendChild(mobileMenu);
+                mobileMenu.classList.remove('hidden');
+                isMenuOpen = true;
+            }
         });
         
-        mobileMenu.querySelector('button').addEventListener('click', () => {
-            document.body.removeChild(mobileMenu);
+        // Close menu when clicking close button
+        const closeMenuBtn = () => {
+            const btn = mobileMenu.querySelector('#close-menu-btn');
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    setTimeout(() => {
+                        if (document.body.contains(mobileMenu)) {
+                            document.body.removeChild(mobileMenu);
+                        }
+                    }, 300);
+                    isMenuOpen = false;
+                });
+            }
+        };
+        closeMenuBtn();
+        
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.add('hidden');
+                setTimeout(() => {
+                    if (document.body.contains(mobileMenu)) {
+                        document.body.removeChild(mobileMenu);
+                    }
+                }, 300);
+                isMenuOpen = false;
+            }
+        });
+        
+        // Close menu when clicking on menu links
+        const menuLinks = mobileMenu.querySelectorAll('.mobile-menu-link');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                setTimeout(() => {
+                    if (document.body.contains(mobileMenu)) {
+                        document.body.removeChild(mobileMenu);
+                    }
+                }, 300);
+                isMenuOpen = false;
+            });
         });
         
         // Smooth scrolling
