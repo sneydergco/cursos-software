@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Arrays JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Arrays, Arreglos, Listas, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Arrays - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .array-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .array-item {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 8: Arrays</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Arrays en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina los arreglos para organizar y manipular listas de datos eficientemente
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Arrays</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende a crear y manipular arreglos para manejar colecciones de datos
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- Array Literal -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-list text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Array Literal</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            La forma más común y concisa de crear arrays en JavaScript. Utiliza corchetes [] para definir una lista ordenada de elementos. Es la sintaxis preferida por su simplicidad, legibilidad y rendimiento. Los arrays en JavaScript son dinámicos y pueden contener diferentes tipos de datos.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const numeros = [10, 20, 30, 40, 50];
+const meses = ['Enero', 'Febrero', 'Marzo'];
+console.log(numeros);</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Sintaxis concisa y legible</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Elementos separados por comas</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Tipos de datos mixtos permitidos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Indexados desde 0 (zero-based)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Array Constructor -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-layer-group text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Array Constructor</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Método tradicional para crear arrays usando el constructor Array. Permite crear arrays con un tamaño específico o a partir de múltiples argumentos. Es menos común que los array literals pero útil en ciertos casos específicos como crear arrays con longitud predefinida.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const meses = new Array('Enero', 'Febrero', 'Marzo');
+const numeros = new Array(5); // 5 espacios vacíos
+console.log(meses);</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>new Array()</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Útil para arrays dinámicos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Array Types Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Tipos de Arrays</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Arrays Homogéneos:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">[1, 2, 3]</code>
+                                Solo números
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">['a', 'b', 'c']</code>
+                                Solo strings
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">[true, false]</code>
+                                Solo booleanos
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Arrays Heterogéneos:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">['hola', 10, true]</code>
+                                Mix de tipos
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-red-100 text-red-600 px-2 py-1 rounded mr-2">[null, undefined]</code>
+                                Valores especiales
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded mr-2">[{}, [], function(){}]</code>
+                                Objetos y funciones
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la creación y manipulación de arrays
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Array de Números</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crear un array con valores numéricos</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const numeros = [10, 20, 30, 40, 50];
+console.log(numeros);
+console.log(typeof numeros);</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Array de Strings</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crear un array con el constructor</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const meses = new Array('Enero', 'Febrero', 'Marzo');
+console.log(meses);
+console.log(meses.length);</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Array Heterogéneo</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Array con diferentes tipos de datos</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const deTodo = ["Hola", 10, true, null];
+console.log(deTodo);
+console.log(deTodo.length);</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Acceder a Elementos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Leer elementos por su índice</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const numeros = [10, 20, 30, 40, 50];
+console.log(numeros[0]); // 10
+console.log(numeros[2]); // 30
+console.log(numeros[4]); // 50</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Modificar Elementos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Cambiar valores en posiciones específicas</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const meses = ['Enero', 'Febrero', 'Marzo'];
+meses[0] = 'Nuevo Enero';
+console.log(meses);</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Creador de Arrays</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crea tu propio array interactivo</p>
+                        <div class="space-y-3">
+                            <input type="text" id="arrayName" placeholder="Nombre del array" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <input type="text" id="arrayElements" placeholder="Elementos (separados por coma)" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="createArray()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-plus mr-2"></i>Crear Array
+                            </button>
+                        </div>
+                        <div id="arrayResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../07-Objetos/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Objetos
+                </a>
+                <a href="../09-Funciones/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Functions
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Exercise functions
+        function runExercise1() {
+            const numeros = [10, 20, 30, 40, 50];
+            
+            console.log('Ejercicio 1 - Array de números:', numeros);
+            console.log('Tipo:', typeof numeros);
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>Array:</strong> [${numeros.join(', ')}]<br><strong>Longitud:</strong> ${numeros.length}<br><strong>Tipo:</strong> ${typeof numeros}<br><strong>Es array?:</strong> ${Array.isArray(numeros)}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            const meses = new Array('Enero', 'Febrero', 'Marzo');
+            
+            console.log('Ejercicio 2 - Array con constructor:', meses);
+            console.log('Longitud:', meses.length);
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>Array:</strong> [${meses.join(', ')}]<br><strong>Longitud:</strong> ${meses.length}<br><strong>Constructor:</strong> ${meses.constructor.name}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            const deTodo = ["Hola", 10, true, null, {nombre: 'Juan'}, [1,2,3]];
+            
+            console.log('Ejercicio 3 - Array heterogéneo:', deTodo);
+            console.log('Longitud:', deTodo.length);
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>Array:</strong><br>${JSON.stringify(deTodo, null, 2)}<br><strong>Longitud:</strong> ${deTodo.length}<br><strong>Tipos en array:</strong> ${deTodo.map(item => typeof item).join(', ')}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            const numeros = [10, 20, 30, 40, 50];
+            
+            const primero = numeros[0];
+            const tercero = numeros[2];
+            const ultimo = numeros[4];
+            
+            console.log('Ejercicio 4 - Acceso a elementos:', primero, tercero, ultimo);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>Array:</strong> [${numeros.join(', ')}]<br><strong>numeros[0]:</strong> ${primero}<br><strong>numeros[2]:</strong> ${tercero}<br><strong>numeros[4]:</strong> ${ultimo}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            const meses = ['Enero', 'Febrero', 'Marzo'];
+            
+            // Modificar el primer elemento
+            meses[0] = 'Nuevo Enero';
+            
+            console.log('Ejercicio 5 - Array modificado:', meses);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Array original:</strong> ['Enero', 'Febrero', 'Marzo']<br><strong>Array modificado:</strong> [${meses.join(', ')}]<br><strong>meses[0] = 'Nuevo Enero'</strong>`;
+            result.classList.remove('hidden');
+        }
+        
+        function createArray() {
+            const arrayName = document.getElementById('arrayName').value;
+            const arrayElements = document.getElementById('arrayElements').value;
+            
+            if (!arrayName || !arrayElements) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            // Convertir string de elementos a array
+            const elements = arrayElements.split(',').map(el => el.trim());
+            
+            // Crear array dinámicamente
+            const arr = elements;
+            
+            // Guardar en window para poder acceder después
+            window[arrayName] = arr;
+            
+            console.log(`Array '${arrayName}' creado:`, arr);
+            
+            const result = document.getElementById('arrayResult');
+            result.innerHTML = `<strong>Array '${arrayName}':</strong><br>[${arr.join(', ')}]<br><strong>Longitud:</strong> ${arr.length}<br><strong>Acceso:</strong> window.${arrayName}[0] = "${arr[0]}"`;
+            result.classList.remove('hidden');
+            
+            // Clear inputs
+            document.getElementById('arrayName').value = '';
+            document.getElementById('arrayElements').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

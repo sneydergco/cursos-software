@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Strings JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Strings, Cadenas, Texto, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Strings - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 3: Strings</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Strings en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina el manejo de cadenas de texto, fundamentales para cualquier aplicación web
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Strings</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende las diferentes formas de crear y manipular cadenas de texto
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+                <!-- Comillas Sencillas -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-quote-left text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Comillas Sencillas</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            La forma más común y tradicional de crear strings en JavaScript. Ideal para textos simples, constantes y cuando no necesitas interpolación de variables. Es la sintaxis más ligera y rápida para strings estáticos.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const producto = 'Monitor 20 Pulgadas';</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Sintaxis simple y legible</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Recomendada para strings estáticos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Permite comillas dobles internas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comillas Dobles -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-quote-right text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Comillas Dobles</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Funcionalmente idéntica a las comillas sencillas pero con la ventaja de permitir comillas sencillas internas sin necesidad de escaparlas. Es el estándar en muchos otros lenguajes de programación.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const producto = "Monitor 20 Pulgadas";</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Permite comillas sencillas internas</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Estándar en muchos lenguajes</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Evita escapar comillas simples</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template Literals -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-code text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Template Literals</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            La forma moderna y más poderosa introducida en ES6 (2015). Permite interpolación de variables, strings multilínea, expresiones JavaScript incrustadas y es la opción preferida para strings dinámicos y plantillas.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const producto = `Monitor 20 Pulgadas`;</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Interpolación con ${}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Strings multilínea nativos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Expresiones JavaScript</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Moderno (ES6+)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- String Methods Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Características y Métodos de Strings</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué es un String?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Un string (cadena de texto) es una secuencia de caracteres utilizada para representar texto en JavaScript. Los strings son tipos de datos primitivos pero tienen métodos incorporados que permiten manipularlos de diversas formas. Son inmutables, lo que significa que una vez creados, no pueden ser modificados directamente.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> Aunque los strings son inmutables, los métodos de string devuelven nuevos strings con las modificaciones aplicadas, lo que permite encadenar operaciones para crear strings complejos de manera eficiente.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Características Fundamentales:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Tipo primitivo con métodos incorporados
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Inmutables (no se modifican directamente)
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Indexados (posición 0-based)
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Boxing automático a objetos String
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Caracteres Especiales:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\n</code>
+                                Nueva línea (Line Feed)
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\t</code>
+                                Tabulación horizontal
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\r</code>
+                                Retorno de carro (Carriage Return)
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\\</code>
+                                Backslash literal
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\'</code>
+                                Comilla sencilla
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">\"</code>
+                                Comilla doble
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Métodos Más Comunes:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-blue-600 text-sm">.length</code>
+                            <p class="text-xs text-gray-600 mt-1">Longitud del string</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-green-600 text-sm">.toUpperCase()</code>
+                            <p class="text-xs text-gray-600 mt-1">Convertir a mayúsculas</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-purple-600 text-sm">.toLowerCase()</code>
+                            <p class="text-xs text-gray-600 mt-1">Convertir a minúsculas</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-yellow-600 text-sm">.slice(start, end)</code>
+                            <p class="text-xs text-gray-600 mt-1">Extraer substring</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-red-600 text-sm">.split(separator)</code>
+                            <p class="text-xs text-gray-600 mt-1">Dividir en array</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-indigo-600 text-sm">.includes(search)</code>
+                            <p class="text-xs text-gray-600 mt-1">Verificar contenido</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-pink-600 text-sm">.replace(old, new)</code>
+                            <p class="text-xs text-gray-600 mt-1">Reemplazar texto</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-orange-600 text-sm">.trim()</code>
+                            <p class="text-xs text-gray-600 mt-1">Quitar espacios</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-teal-600 text-sm">.charAt(index)</code>
+                            <p class="text-xs text-gray-600 mt-1">Carácter en posición</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Comparación de Tipos de Strings:</h4>
+                    <div class="bg-white rounded-lg p-4 overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-3 py-2 text-left">Característica</th>
+                                    <th class="px-3 py-2 text-center">Comillas Simples</th>
+                                    <th class="px-3 py-2 text-center">Comillas Dobles</th>
+                                    <th class="px-3 py-2 text-center">Template Literals</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">Interpolación</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✓</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">Multilínea</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✓</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">Expresiones</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✗</td>
+                                    <td class="px-3 py-2 text-center">✓</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">Performance</td>
+                                    <td class="px-3 py-2 text-center">Alta</td>
+                                    <td class="px-3 py-2 text-center">Alta</td>
+                                    <td class="px-3 py-2 text-center">Media</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">Uso recomendado</td>
+                                    <td class="px-3 py-2 text-center">Strings estáticos</td>
+                                    <td class="px-3 py-2 text-center">Strings con comillas</td>
+                                    <td class="px-3 py-2 text-center">Strings dinámicos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la creación y manipulación de strings
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Comillas Sencillas</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crear strings con comillas sencillas</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const producto = 'Monitor 20 Pulgadas';
+console.log(producto);</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Comillas Dobles</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Strings con comillas dobles y caracteres especiales</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const producto4 = "Monitor 24\"";
+console.log(producto4);</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Tipos de Strings</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Diferencia entre string primitivo y objeto</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const str1 = 'Hola';
+const str2 = new String('Hola');
+console.log(typeof str1, typeof str2);</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Concatenation -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Concatenación</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Unir strings con el operador +</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const nombre = 'Emerson';
+const saludo = 'Hola ' + nombre;
+console.log(saludo);</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Template Literals -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Template Literals</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Interpolación de variables</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const nombre = 'Emerson';
+const saludo = `Hola ${nombre}`;
+console.log(saludo);</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Crea tu String</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Prueba diferentes formas de crear strings</p>
+                        <div class="space-y-3">
+                            <select id="quoteType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="single">Comillas Sencillas</option>
+                                <option value="double">Comillas Dobles</option>
+                                <option value="template">Template Literals</option>
+                            </select>
+                            <input type="text" id="stringContent" placeholder="Escribe tu texto" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="createString()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-plus mr-2"></i>Crear String
+                            </button>
+                        </div>
+                        <div id="customResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../../../index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Volver al Inicio
+                </a>
+                <a href="../04-Numeros/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Números
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Exercise functions
+        function runExercise1() {
+            const producto = 'Monitor 20 Pulgadas';
+            console.log('Ejercicio 1 - Comillas sencillas:', producto);
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>Resultado:</strong> ${producto}<br><strong>Tipo:</strong> ${typeof producto}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            const producto4 = "Monitor 24\"";
+            console.log('Ejercicio 2 - Comillas dobles:', producto4);
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>Resultado:</strong> ${producto4}<br><strong>Tipo:</strong> ${typeof producto4}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            const str1 = 'Hola';
+            const str2 = new String('Hola');
+            console.log('Ejercicio 3 - Tipos:', typeof str1, typeof str2);
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>String 1:</strong> ${str1} (${typeof str1})<br><strong>String 2:</strong> ${str2} (${typeof str2})`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            const nombre = 'Emerson';
+            const saludo = 'Hola ' + nombre;
+            console.log('Ejercicio 4 - Concatenación:', saludo);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>Resultado:</strong> ${saludo}<br><strong>Método:</strong> Concatenación con +`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            const nombre = 'Emerson';
+            const saludo = `Hola ${nombre}`;
+            console.log('Ejercicio 5 - Template literal:', saludo);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Resultado:</strong> ${saludo}<br><strong>Método:</strong> Template literal`;
+            result.classList.remove('hidden');
+        }
+        
+        function createString() {
+            const quoteType = document.getElementById('quoteType').value;
+            const content = document.getElementById('stringContent').value;
+            
+            if (!content) {
+                alert('Por favor escribe un texto');
+                return;
+            }
+            
+            let result;
+            let method;
+            
+            switch(quoteType) {
+                case 'single':
+                    result = `'${content}'`;
+                    method = 'Comillas sencillas';
+                    break;
+                case 'double':
+                    result = `"${content}"`;
+                    method = 'Comillas dobles';
+                    break;
+                case 'template':
+                    result = `\`${content}\``;
+                    method = 'Template literal';
+                    break;
+            }
+            
+            console.log(`String creado con ${method}:`, result);
+            
+            const customResult = document.getElementById('customResult');
+            customResult.innerHTML = `<strong>Método:</strong> ${method}<br><strong>Resultado:</strong> ${result}<br><strong>Tipo:</strong> ${typeof result}`;
+            customResult.classList.remove('hidden');
+            
+            // Clear input
+            document.getElementById('stringContent').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

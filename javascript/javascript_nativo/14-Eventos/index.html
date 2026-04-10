@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Eventos JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Eventos, addEventListener, Click, Mouse, Keyboard, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Eventos - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .event-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .event-tag {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 2px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .interactive-button {
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .interactive-button:active {
+            transform: scale(0.95);
+        }
+        
+        .event-log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #1e293b;
+            color: #10b981;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 14: Eventos</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Eventos en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Captura interacciones del usuario y crea aplicaciones web interactivas
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Eventos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende a capturar y responder a las interacciones del usuario
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- addEventListener -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-hand-pointer text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">addEventListener</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Método moderno y preferido para registrar manejadores de eventos en elementos del DOM. Permite agregar múltiples listeners para el mismo evento, ofrece mejor control sobre el flujo de eventos y es la base de la programación de eventos moderna en JavaScript.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>element.addEventListener('click', () => {
+    console.log('Click detectado');
+});</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Escucha eventos específicos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Función callback</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Soporta múltiples listeners por evento</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Opciones de configuración (capture, once, passive)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Mejor rendimiento que atributos HTML</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Permite remover listeners específicos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DOMContentLoaded -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-check-circle text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">DOMContentLoaded</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Se ejecuta cuando el DOM está completamente cargado
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>document.addEventListener('DOMContentLoaded', () => {
+    console.log('DOM listo');
+});</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Espera al DOM</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Seguro para manipular elementos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Types Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Conceptos y Tipos de Eventos</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué son los Eventos en JavaScript?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Los eventos son acciones o sucesos que ocurren en el navegador, generalmente como resultado de interacciones del usuario o cambios en el estado del documento. JavaScript permite "escuchar" estos eventos y ejecutar código en respuesta, creando aplicaciones web interactivas y dinámicas.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> El modelo de eventos de JavaScript sigue un flujo de captura → target → burbuja (bubble phase). Comprender este flujo es fundamental para manejar eventos complejos y delegación de eventos.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Mouse:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">click</code>
+                                Click del mouse
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">mouseover</code>
+                                Mouse sobre elemento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">mouseout</code>
+                                Mouse sale del elemento
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Formulario:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">submit</code>
+                                Envío de formulario
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-red-100 text-red-600 px-2 py-1 rounded mr-2">input</code>
+                                Cambio en input
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded mr-2">change</code>
+                                Cambio de valor
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la captura de eventos con ejemplos interactivos
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Click Event</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Capturar clics en botones</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>button.addEventListener('click', () => {
+    console.log('Botón clickeado');
+});</pre>
+                        </div>
+                        <button id="clickBtn" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition interactive-button">
+                            <i class="fas fa-mouse-pointer mr-2"></i>¡Haz Click Aquí!
+                        </button>
+                        <div id="clickResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Mouse Events</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Eventos de mouse over/out</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>elem.addEventListener('mouseover', () => {
+    console.log('Mouse sobre');
+});</pre>
+                        </div>
+                        <div id="mouseBox" class="w-full h-20 bg-purple-100 rounded-lg flex items-center justify-center cursor-pointer interactive-button">
+                            <span class="text-purple-700 font-semibold">Pasa el mouse aquí</span>
+                        </div>
+                        <div id="mouseResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Input Events</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Capturar escritura en inputs</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>input.addEventListener('input', (e) => {
+    console.log(e.target.value);
+});</pre>
+                        </div>
+                        <input type="text" id="textInput" placeholder="Escribe algo..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <div id="inputResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Form Submit</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Evitar envío de formulario</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    console.log('Formulario');
+});</pre>
+                        </div>
+                        <form id="testForm" class="space-y-3">
+                            <input type="text" placeholder="Nombre" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            <button type="submit" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition interactive-button">
+                                <i class="fas fa-paper-plane mr-2"></i>Enviar Formulario
+                            </button>
+                        </form>
+                        <div id="formResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Keyboard Events</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Capturar teclas presionadas</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>document.addEventListener('keydown', (e) => {
+    console.log(e.key);
+});</pre>
+                        </div>
+                        <input type="text" id="keyInput" placeholder="Presiona cualquier tecla" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        <div id="keyResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Event Logger</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Monitoreo de eventos en tiempo real</p>
+                        <div class="space-y-3">
+                            <button id="loggerBtn" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition interactive-button">
+                                <i class="fas fa-play mr-2"></i>Iniciar Logger
+                            </button>
+                            <div id="eventLog" class="event-log text-xs">
+                                <div>Esperando eventos...</div>
+                            </div>
+                        </div>
+                        <div id="loggerResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Alerts Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Alerts y Diálogos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Métodos nativos para mostrar información y obtener entrada del usuario
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+                <!-- Alert -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-exclamation-triangle text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">alert()</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Muestra un mensaje simple con botón OK. Bloquea la ejecución hasta que el usuario haga clic. Útil para notificaciones importantes pero molesto para el usuario.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>alert('Mensaje importante');</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Simple y directo</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>Bloquea la ejecución</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>No personalizable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Confirm -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-question-circle text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">confirm()</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Muestra un mensaje con botones OK y Cancelar. Retorna true si el usuario hace clic en OK, false en Cancelar. Ideal para confirmaciones críticas.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>if(confirm('¿Eliminar archivo?')) {
+    // Eliminar archivo
+}</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Retorna booleano</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Dos opciones claras</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>También bloquea ejecución</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prompt -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-keyboard text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">prompt()</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Muestra un mensaje con campo de texto. Retorna el texto ingresado o null si se cancela. Útil para entrada simple pero obsoleto en aplicaciones modernas.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const nombre = prompt('Tu nombre:');
+console.log('Hola ' + nombre);</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Obtiene entrada del usuario</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>Obsoleto y poco seguro</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>Bloquea ejecución</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Buenas Prácticas y Alternativas</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3 text-lg">Problemas de los Alerts Nativos:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mr-2 mt-1"></i>
+                                <span><strong>Bloqueantes:</strong> Detienen toda la ejecución de JavaScript</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mr-2 mt-1"></i>
+                                <span><strong>No personalizables:</strong> Apariencia depende del navegador</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mr-2 mt-1"></i>
+                                <span><strong>Molestos:</strong> Interrumpen la experiencia del usuario</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mr-2 mt-1"></i>
+                                <span><strong>Limitados:</strong> No permiten HTML o estilos personalizados</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3 text-lg">Alternativas Modernas:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span><strong>Modales personalizados:</strong> HTML + CSS + JavaScript</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span><strong>Librerías UI:</strong> SweetAlert, Bootstrap Modals</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span><strong>Notificaciones no bloqueantes:</strong> Toast, Snackbars</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span><strong>Console logging:</strong> Para desarrollo y depuración</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Window Events Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Eventos de Carga de Ventana</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Controla cuándo se ejecuta tu código para evitar errores y asegurar que todo esté listo
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- DOMContentLoaded -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-code text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">DOMContentLoaded</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Se dispara cuando el HTML inicial ha sido completamente cargado y parseado, sin esperar CSS, imágenes o subrecursos. Es el momento ideal para manipular el DOM.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>document.addEventListener('DOMContentLoaded', () => {
+    // El DOM está listo
+    const boton = document.getElementById('miBoton');
+    boton.addEventListener('click', () => {
+        console.log('Botón clickeado');
+    });
+});</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>DOM listo, no espera recursos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Ideal para manipular elementos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Rápido y eficiente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Window Load -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-window-maximize text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">window.onload</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Se dispara cuando toda la página incluyendo imágenes, stylesheets y scripts ha sido completamente cargada. Útil para operaciones que requieren todos los recursos listos.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>window.onload = function() {
+    // Todo está completamente cargado
+    const imagenes = document.querySelectorAll('img');
+    console.log('Imágenes cargadas:', imagenes.length);
+};
+
+// O con addEventListener
+window.addEventListener('load', () => {
+    // Todo cargado
+});</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Espera todos los recursos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Seguro para medir elementos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>Más lento que DOMContentLoaded</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Errores Comunes y Soluciones</h3>
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-red-500">
+                        <h4 class="font-semibold text-red-600 mb-2">❌ Error: Acceder a elementos antes de que existan</h4>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-3">
+                            <pre>// ERROR: El script se ejecuta antes que el DOM
+const boton = document.getElementById('miBoton'); // null
+boton.addEventListener('click', () => {
+    // TypeError: Cannot read properties of null
+});</pre>
+                        <div class="text-sm text-gray-600">
+                            <strong>Problema:</strong> El script se ejecuta inmediatamente, antes de que el elemento exista en el DOM.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-green-500">
+                        <h4 class="font-semibold text-green-600 mb-2">✅ Solución: Usar DOMContentLoaded</h4>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-3">
+                            <pre>// CORRECTO: Esperar a que el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+    const boton = document.getElementById('miBoton'); // Elemento encontrado
+    boton.addEventListener('click', () => {
+        console.log('Botón funciona correctamente');
+    });
+});</pre>
+                        <div class="text-sm text-gray-600">
+                            <strong>Solución:</strong> El código se ejecuta solo cuando el DOM está completamente cargado y listo.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-yellow-500">
+                        <h4 class="font-semibold text-yellow-600 mb-2">⚠️ Error: Medir elementos antes de que carguen estilos</h4>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-3">
+                            <pre>// PROBLEMA: Las dimensiones pueden ser incorrectas
+document.addEventListener('DOMContentLoaded', () => {
+    const imagen = document.getElementById('miImagen');
+    console.log(imagen.width); // Puede ser 0 si CSS no cargó
+});</pre>
+                        <div class="text-sm text-gray-600">
+                            <strong>Problema:</strong> Las dimensiones pueden ser incorrectas si los estilos CSS no han cargado completamente.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-blue-500">
+                        <h4 class="font-semibold text-blue-600 mb-2">🔧 Solución: Usar window.load para mediciones</h4>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-3">
+                            <pre>// CORRECTO: Esperar a que todo cargue
+window.addEventListener('load', () => {
+    const imagen = document.getElementById('miImagen');
+    console.log('Dimensiones reales:', imagen.width, imagen.height);
+    // Ahora las dimensiones son correctas
+});</pre>
+                        <div class="text-sm text-gray-600">
+                            <strong>Solución:</strong> Esperar a que todos los recursos (incluyendo imágenes y CSS) estén completamente cargados.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">Cuándo Usar Cada Evento:</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h5 class="font-semibold text-blue-600 mb-2">🚀 DOMContentLoaded</h5>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Agregar event listeners a elementos</li>
+                                <li>• Modificar el DOM inicial</li>
+                                <li>• Configurar formularios</li>
+                                <li>• Inicializar componentes UI</li>
+                                <li>• La mayoría de las operaciones DOM</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <h5 class="font-semibold text-purple-600 mb-2">🎯 window.load</h5>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Medir dimensiones de elementos</li>
+                                <li>• Trabajar con imágenes cargadas</li>
+                                <li>• Operaciones que requieren layout completo</li>
+                                <li>• Cálculos de posicionamiento</li>
+                                <li>• Scripts que dependen de recursos externos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../13-DOM/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: DOM
+                </a>
+                <a href="../../../index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    <i class="fas fa-home mr-2"></i>
+                    Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Event counter
+        let eventCounter = 0;
+        let loggerActive = false;
+        
+        // Exercise 1: Click Event
+        const clickBtn = document.getElementById('clickBtn');
+        const clickResult = document.getElementById('clickResult');
+        
+        clickBtn.addEventListener('click', () => {
+            eventCounter++;
+            console.log(`Click event #${eventCounter}: Botón clickeado`);
+            
+            clickResult.innerHTML = `<strong>Click Event:</strong><br><span class="event-tag">Click #${eventCounter}</span><br><strong>En consola:</strong> Verás "Botón clickeado"`;
+            clickResult.classList.remove('hidden');
+        });
+        
+        // Exercise 2: Mouse Events
+        const mouseBox = document.getElementById('mouseBox');
+        const mouseResult = document.getElementById('mouseResult');
+        
+        mouseBox.addEventListener('mouseover', () => {
+            eventCounter++;
+            console.log(`Mouse event #${eventCounter}: Mouse sobre elemento`);
+            mouseBox.classList.add('bg-purple-500');
+            mouseBox.classList.remove('bg-purple-100');
+            mouseBox.querySelector('span').classList.add('text-white');
+            mouseBox.querySelector('span').classList.remove('text-purple-700');
+            
+            mouseResult.innerHTML = `<strong>Mouse Over:</strong><br><span class="event-tag">Mouse sobre</span><br><strong>En consola:</strong> Verás el evento`;
+            mouseResult.classList.remove('hidden');
+        });
+        
+        mouseBox.addEventListener('mouseout', () => {
+            eventCounter++;
+            console.log(`Mouse event #${eventCounter}: Mouse sale del elemento`);
+            mouseBox.classList.remove('bg-purple-500');
+            mouseBox.classList.add('bg-purple-100');
+            mouseBox.querySelector('span').classList.remove('text-white');
+            mouseBox.querySelector('span').classList.add('text-purple-700');
+            
+            mouseResult.innerHTML = `<strong>Mouse Out:</strong><br><span class="event-tag">Mouse fuera</span><br><strong>En consola:</strong> Verás el evento`;
+            mouseResult.classList.remove('hidden');
+        });
+        
+        // Exercise 3: Input Events
+        const textInput = document.getElementById('textInput');
+        const inputResult = document.getElementById('inputResult');
+        
+        textInput.addEventListener('input', (e) => {
+            eventCounter++;
+            const value = e.target.value;
+            console.log(`Input event #${eventCounter}: "${value}"`);
+            
+            inputResult.innerHTML = `<strong>Input Event:</strong><br><span class="event-tag">Valor: "${value}"</span><br><strong>Longitud:</strong> ${value.length}<br><strong>En consola:</strong> Verás el valor`;
+            inputResult.classList.remove('hidden');
+        });
+        
+        // Exercise 4: Form Submit
+        const testForm = document.getElementById('testForm');
+        const formResult = document.getElementById('formResult');
+        
+        testForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            eventCounter++;
+            const formData = new FormData(testForm);
+            const nombre = formData.get('nombre') || testForm.querySelector('input').value;
+            
+            console.log(`Form event #${eventCounter}: Formulario enviado con nombre: ${nombre}`);
+            
+            formResult.innerHTML = `<strong>Form Submit:</strong><br><span class="event-tag">PreventDefault</span><br><span class="event-tag">Nombre: ${nombre}</span><br><strong>En consola:</strong> Verás los datos`;
+            formResult.classList.remove('hidden');
+        });
+        
+        // Exercise 5: Keyboard Events
+        const keyInput = document.getElementById('keyInput');
+        const keyResult = document.getElementById('keyResult');
+        
+        keyInput.addEventListener('keydown', (e) => {
+            eventCounter++;
+            const key = e.key;
+            const code = e.code;
+            
+            console.log(`Keyboard event #${eventCounter}: Tecla "${key}" (código: ${code})`);
+            
+            keyResult.innerHTML = `<strong>Key Event:</strong><br><span class="event-tag">Tecla: "${key}"</span><br><span class="event-tag">Código: ${code}</span><br><strong>En consola:</strong> Verás la tecla`;
+            keyResult.classList.remove('hidden');
+        });
+        
+        // Interactive Exercise: Event Logger
+        const loggerBtn = document.getElementById('loggerBtn');
+        const eventLog = document.getElementById('eventLog');
+        const loggerResult = document.getElementById('loggerResult');
+        
+        function logEvent(type, details) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${type}: ${details}`;
+            eventLog.innerHTML = `<div>${logEntry}</div>` + eventLog.innerHTML;
+            
+            // Keep only last 10 entries
+            const entries = eventLog.querySelectorAll('div');
+            if (entries.length > 10) {
+                entries[entries.length - 1].remove();
+            }
+        }
+        
+        loggerBtn.addEventListener('click', () => {
+            loggerActive = !loggerActive;
+            
+            if (loggerActive) {
+                loggerBtn.textContent = 'Detener Logger';
+                loggerBtn.classList.remove('bg-indigo-500');
+                loggerBtn.classList.add('bg-red-500');
+                
+                // Add global event listeners
+                document.addEventListener('click', globalClickHandler);
+                document.addEventListener('keydown', globalKeyHandler);
+                document.addEventListener('mousemove', globalMouseMoveHandler);
+                
+                logEvent('LOGGER', 'Event monitoring started');
+                loggerResult.innerHTML = `<strong>Event Logger:</strong><br><span class="event-tag">Activo</span><br><strong>Monitoreando:</strong> Click, Keydown, Mousemove<br><strong>En consola:</strong> Verás todos los eventos`;
+                loggerResult.classList.remove('hidden');
+            } else {
+                loggerBtn.textContent = 'Iniciar Logger';
+                loggerBtn.classList.remove('bg-red-500');
+                loggerBtn.classList.add('bg-indigo-500');
+                
+                // Remove global event listeners
+                document.removeEventListener('click', globalClickHandler);
+                document.removeEventListener('keydown', globalKeyHandler);
+                document.removeEventListener('mousemove', globalMouseMoveHandler);
+                
+                logEvent('LOGGER', 'Event monitoring stopped');
+            }
+        });
+        
+        function globalClickHandler(e) {
+            if (e.target.id !== 'loggerBtn') {
+                logEvent('CLICK', `Target: ${e.target.tagName} - ID: ${e.target.id || 'N/A'}`);
+            }
+        }
+        
+        function globalKeyHandler(e) {
+            if (e.target.id !== 'keyInput') {
+                logEvent('KEYDOWN', `Key: ${e.key} - Target: ${e.target.tagName}`);
+            }
+        }
+        
+        function globalMouseMoveHandler(e) {
+            // Throttle mouse move events
+            if (!this.lastMouseMove || Date.now() - this.lastMouseMove > 500) {
+                logEvent('MOUSEMOVE', `X: ${e.clientX}, Y: ${e.clientY}`);
+                this.lastMouseMove = Date.now();
+            }
+        }
+        
+        // DOMContentLoaded Event
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('=== DOM Content Loaded ===');
+            console.log('Todos los eventos están listos para ser probados');
+            eventCounter++;
+        });
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma de Cursos de Programación y Desarrollo de Software - Emerson Galeano">
+    <meta name="keywords" content="cursos programación, JavaScript, React, Angular, Node.js, Python, Java, C++, SQL, NoSQL, Git, Laravel, .NET, Flutter, Inteligencia Artificial, Machine Learning, Deep Learning, IA, Data Science, Computer Vision, NLP">
+    <meta name="author" content="Emerson Galeano">
+    <title>Plataforma de Cursos | Desarrollo de Software</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                        'warning': '#F59E0B',
+                        'danger': '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tech-card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-3px);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-graduation-cap text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">Cursos Dev</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary transition">Inicio</a>
+                    <a href="#cursos" class="text-gray-700 hover:text-primary transition">Cursos</a>
+                    <a href="#tecnologias" class="text-gray-700 hover:text-primary transition">Tecnologías</a>
+                    <a href="#acerca" class="text-gray-700 hover:text-primary transition">Acerca</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-8">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 space-x-2">
+                    <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-lg font-medium">Plataforma de Aprendizaje Activo</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Domina el <span class="text-yellow-300">Desarrollo de Software</span>
+                </h1>
+                
+                <div class="text-2xl md:text-3xl text-gray-200">
+                    <span>Emerson Galeano </span>
+                    <span class="font-semibold text-yellow-300">20+ años de experiencia</span>
+                </div>
+                
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Plataforma completa de cursos de programación y desarrollo de software. 
+                    Desde fundamentos hasta tecnologías avanzadas, aprende con ejemplos prácticos y proyectos reales.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#cursos" class="bg-white text-primary px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105 text-lg">
+                        <i class="fas fa-rocket mr-2"></i>Explorar Cursos
+                    </a>
+                    <a href="#tecnologias" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary transition text-lg">
+                        <i class="fas fa-code mr-2"></i>Ver Tecnologías
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Technologies Overview -->
+    <section id="tecnologias" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Tecnologías que Enseñamos</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Domina las tecnologías más demandadas del mercado con cursos especializados
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Frontend -->
+                <div class="tech-card bg-blue-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-html5 text-4xl text-orange-500 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">HTML/CSS</h3>
+                    <p class="text-sm text-gray-600">Fundamentos web</p>
+                </div>
+                
+                <div class="tech-card bg-blue-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-js text-4xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">JavaScript</h3>
+                    <p class="text-sm text-gray-600">Programación web</p>
+                </div>
+                
+                <div class="tech-card bg-blue-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-react text-4xl text-cyan-500 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">React</h3>
+                    <p class="text-sm text-gray-600">Frontend moderno</p>
+                </div>
+                
+                <div class="tech-card bg-blue-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-angular text-4xl text-red-500 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Angular</h3>
+                    <p class="text-sm text-gray-600">Framework enterprise</p>
+                </div>
+                
+                <!-- Backend -->
+                <div class="tech-card bg-green-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-node text-4xl text-green-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Node.js</h3>
+                    <p class="text-sm text-gray-600">Backend JavaScript</p>
+                </div>
+                
+                <div class="tech-card bg-green-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-python text-4xl text-blue-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Python</h3>
+                    <p class="text-sm text-gray-600">Versatilidad total</p>
+                </div>
+                
+                <div class="tech-card bg-green-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-java text-4xl text-red-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Java</h3>
+                    <p class="text-sm text-gray-600">Enterprise</p>
+                </div>
+                
+                <div class="tech-card bg-green-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-code text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">C++/C#</h3>
+                    <p class="text-sm text-gray-600">Alto rendimiento</p>
+                </div>
+                
+                <!-- Databases -->
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-database text-4xl text-blue-700 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">SQL</h3>
+                    <p class="text-sm text-gray-600">Bases de datos</p>
+                </div>
+                
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-leaf text-4xl text-green-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">NoSQL</h3>
+                    <p class="text-sm text-gray-600">MongoDB, Redis</p>
+                </div>
+                
+                <!-- Python & AI -->
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-python text-4xl text-blue-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Python</h3>
+                    <p class="text-sm text-gray-600">Versatilidad total</p>
+                </div>
+                
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-brain text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Inteligencia Artificial</h3>
+                    <p class="text-sm text-gray-600">IA y algoritmos</p>
+                </div>
+                
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-robot text-4xl text-indigo-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Machine Learning</h3>
+                    <p class="text-sm text-gray-600">Aprendizaje automático</p>
+                </div>
+                
+                <div class="tech-card bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-network-wired text-4xl text-pink-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Deep Learning</h3>
+                    <p class="text-sm text-gray-600">Redes neuronales</p>
+                </div>
+                
+                <!-- Mobile & DevOps -->
+                <div class="tech-card bg-indigo-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-mobile-alt text-4xl text-blue-500 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Flutter</h3>
+                    <p class="text-sm text-gray-600">Apps multiplataforma</p>
+                </div>
+                
+                <div class="tech-card bg-indigo-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-git-alt text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">Git/GitHub</h3>
+                    <p class="text-sm text-gray-600">Control de versiones</p>
+                </div>
+                
+                <div class="tech-card bg-indigo-50 p-6 rounded-xl text-center">
+                    <i class="fab fa-microsoft text-4xl text-blue-700 mb-3"></i>
+                    <h3 class="font-semibold text-dark mb-1">.NET</h3>
+                    <p class="text-sm text-gray-600">Ecosistema Microsoft</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Courses Section -->
+    <section id="cursos" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Cursos Disponibles</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explora nuestras categorías de cursos y encuentra el camino perfecto para tu aprendizaje
+                </p>
+            </div>
+            
+            <!-- JavaScript Category -->
+            <div class="mb-16">
+                <div class="category-card bg-gradient-to-r from-yellow-400 to-orange-500 p-8 rounded-2xl text-white mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-2">JavaScript</h3>
+                            <p class="text-xl opacity-90">El lenguaje de la web moderna</p>
+                        </div>
+                        <i class="fab fa-js text-6xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- JavaScript Nativo -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fab fa-js text-3xl text-yellow-500 mr-3"></i>
+                            <h4 class="font-bold text-lg">JavaScript Nativo</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Fundamentos y conceptos esenciales de JavaScript</p>
+                        <div class="space-y-2">
+                            <a href="javascript/javascript_nativo/02-Variables/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>02-Variables y Tipos
+                            </a>
+                            <a href="javascript/javascript_nativo/03-Strings/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>03-Cadenas de Texto
+                            </a>
+                            <a href="javascript/javascript_nativo/04-Numeros/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>04-Números y Operaciones
+                            </a>
+                            <a href="javascript/javascript_nativo/05-Operadores/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>05-Operadores
+                            </a>
+                            <a href="javascript/javascript_nativo/06-Booleans/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>06-Booleanos y Lógica
+                            </a>
+                            <a href="javascript/javascript_nativo/07-Objetos/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>07-Objetos
+                            </a>
+                            <a href="javascript/javascript_nativo/08-Arrays/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>08-Arrays
+                            </a>
+                            <a href="javascript/javascript_nativo/09-Funciones/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>09-Funciones
+                            </a>
+                            <a href="javascript/javascript_nativo/10-Estructuras/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>10-Estructuras de Control
+                            </a>
+                            <a href="javascript/javascript_nativo/11-Iteradores/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>11-Iteradores
+                            </a>
+                            <a href="javascript/javascript_nativo/12-ArrayMethods/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>12-Métodos de Arrays
+                            </a>
+                            <a href="javascript/javascript_nativo/13-DOM/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>13-DOM Manipulación
+                            </a>
+                            <a href="javascript/javascript_nativo/14-Eventos/index.html" class="block text-sm text-primary hover:underline">
+                                <i class="fas fa-arrow-right mr-1"></i>14-Eventos
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- ECMAScript -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-3xl text-purple-500 mr-3"></i>
+                            <h4 class="font-bold text-lg">ECMAScript</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Estándares y características modernas</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>ES6+ Features
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Arrow Functions
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Destructuring
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Async/Await
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Modules
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- jQuery -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-3xl text-blue-500 mr-3"></i>
+                            <h4 class="font-bold text-lg">jQuery</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Simplificación del DOM y AJAX</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Selectores
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Event Handling
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Animations
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>AJAX
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Plugins
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TypeScript -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-3xl text-blue-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">TypeScript</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">JavaScript con tipado estático</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Types e Interfaces
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Classes
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Generics
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Decorators
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Configuración
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Python Category -->
+            <div class="mb-16">
+                <div class="category-card bg-gradient-to-r from-blue-500 to-indigo-600 p-8 rounded-2xl text-white mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-2">Python</h3>
+                            <p class="text-xl opacity-90">El lenguaje versátil para todo</p>
+                        </div>
+                        <i class="fab fa-python text-6xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Python Básico -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fab fa-python text-3xl text-blue-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Python Básico</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Fundamentos de programación Python</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Sintaxis y variables
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Estructuras de datos
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Funciones y módulos
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Programación orientada a objetos
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Python Avanzado -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-3xl text-indigo-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Python Avanzado</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Conceptos avanzados y buenas prácticas</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Decorators y generators
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Async programming
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Testing y debugging
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Performance optimization
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Python Web -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-globe text-3xl text-green-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Python Web</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Desarrollo web con Python</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Django framework
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Flask microframework
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>APIs RESTful
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Web scraping
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Python Data Science -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-chart-bar text-3xl text-purple-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Python Data Science</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Análisis de datos y visualización</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>NumPy y Pandas
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Matplotlib y Seaborn
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Análisis estadístico
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Data cleaning y preprocessing
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI & Machine Learning Category -->
+            <div class="mb-16">
+                <div class="category-card bg-gradient-to-r from-purple-500 to-pink-600 p-8 rounded-2xl text-white mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-2">IA & Machine Learning</h3>
+                            <p class="text-xl opacity-90">Inteligencia Artificial y Aprendizaje Automático</p>
+                        </div>
+                        <i class="fas fa-brain text-6xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Machine Learning Fundamentals -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-robot text-3xl text-purple-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">ML Fundamentals</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Fundamentos de Machine Learning</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Tipos de aprendizaje
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Algoritmos básicos
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Evaluación de modelos
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Feature engineering
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Deep Learning -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-network-wired text-3xl text-pink-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Deep Learning</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Redes neuronales profundas</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Redes neuronales básicas
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Convolutional Neural Networks
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Recurrent Neural Networks
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Transformers y atención
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Computer Vision -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-eye text-3xl text-indigo-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">Computer Vision</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Visión por computadora</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Procesamiento de imágenes
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Detección de objetos
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Segmentación semántica
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Reconocimiento facial
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Natural Language Processing -->
+                    <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-language text-3xl text-green-600 mr-3"></i>
+                            <h4 class="font-bold text-lg">NLP</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Procesamiento de lenguaje natural</p>
+                        <div class="space-y-2">
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Tokenización y embeddings
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Sentiment analysis
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Machine translation
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>Chatbots y asistentes
+                            </div>
+                            <div class="text-sm text-warning mt-3">
+                                <i class="fas fa-tools mr-1"></i>Próximamente
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Categories -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Frontend Frameworks -->
+                <div class="category-card bg-gradient-to-br from-cyan-500 to-blue-600 p-8 rounded-2xl text-white">
+                    <i class="fab fa-react text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">Frontend Frameworks</h3>
+                    <p class="opacity-90 mb-6">React, Angular, Vue.js y más</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Componentes y arquitectura</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>State management</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Routing y navegación</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Testing y debugging</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Backend Development -->
+                <div class="category-card bg-gradient-to-br from-green-500 to-emerald-600 p-8 rounded-2xl text-white">
+                    <i class="fas fa-server text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">Backend Development</h3>
+                    <p class="opacity-90 mb-6">Node.js, Python, Java, PHP</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>APIs RESTful</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Bases de datos</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Autenticación</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Microservicios</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Mobile Development -->
+                <div class="category-card bg-gradient-to-br from-purple-500 to-pink-600 p-8 rounded-2xl text-white">
+                    <i class="fas fa-mobile-alt text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">Mobile Development</h3>
+                    <p class="opacity-90 mb-6">Flutter, React Native</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Apps multiplataforma</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>UI/UX móvil</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Publicación en stores</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Performance móvil</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Databases -->
+                <div class="category-card bg-gradient-to-br from-indigo-500 to-purple-600 p-8 rounded-2xl text-white">
+                    <i class="fas fa-database text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">Bases de Datos</h3>
+                    <p class="opacity-90 mb-6">SQL, NoSQL, MongoDB</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Diseño de esquemas</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Consultas optimizadas</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Migraciones</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>ORMs y herramientas</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- DevOps & Tools -->
+                <div class="category-card bg-gradient-to-br from-orange-500 to-red-600 p-8 rounded-2xl text-white">
+                    <i class="fas fa-tools text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">DevOps & Tools</h3>
+                    <p class="opacity-90 mb-6">Git, Docker, CI/CD</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Control de versiones</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Contenedores</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Integración continua</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Cloud deployment</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Enterprise -->
+                <div class="category-card bg-gradient-to-br from-gray-600 to-gray-800 p-8 rounded-2xl text-white">
+                    <i class="fas fa-building text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-3">Enterprise</h3>
+                    <p class="opacity-90 mb-6">.NET, Laravel, C++</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Arquitectura empresarial</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Patrones de diseño</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Seguridad</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Escalabilidad</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-tools mr-1"></i>En desarrollo
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="acerca" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-dark mb-8">Acerca del Instructor</h2>
+                
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-shrink-0">
+                            <img src="img/emerson_galeaono.png" alt="Emerson Galeano" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg">
+                        </div>
+                        <div class="text-left space-y-4">
+                            <h3 class="text-2xl font-bold text-dark">Emerson Galeano</h3>
+                            <div class="text-lg text-primary font-semibold">
+                                Desarrollador Senior con 20+ años de experiencia
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                Especialista en desarrollo de software con amplia experiencia en tecnologías modernas. 
+                                Apasionado por la enseñanza y compartir conocimiento práctico con ejemplos reales 
+                                y proyectos aplicados al mundo laboral.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Backend</span>
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">Frontend</span>
+                                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm">DevOps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">20+</div>
+                        <div class="text-gray-600">Años de Experiencia</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">50+</div>
+                        <div class="text-gray-600">Proyectos Completados</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">1000+</div>
+                        <div class="text-gray-600">Estudiantes Formados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <i class="fas fa-graduation-cap text-2xl text-primary"></i>
+                    <span class="text-xl font-bold">Cursos Dev</span>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    Plataforma de aprendizaje de desarrollo de software con más de 20 años de experiencia
+                </p>
+                <p class="text-gray-500 text-sm">
+                    © 2025 Cursos Dev - Emerson Galeano. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'fixed inset-0 bg-white z-40 flex flex-col items-center justify-center space-y-8 md:hidden';
+        mobileMenu.innerHTML = `
+            <a href="#inicio" class="text-2xl text-gray-700 hover:text-primary transition">Inicio</a>
+            <a href="#cursos" class="text-2xl text-gray-700 hover:text-primary transition">Cursos</a>
+            <a href="#tecnologias" class="text-2xl text-gray-700 hover:text-primary transition">Tecnologías</a>
+            <a href="#acerca" class="text-2xl text-gray-700 hover:text-primary transition">Acerca</a>
+            <button class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        `;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            document.body.appendChild(mobileMenu);
+        });
+        
+        mobileMenu.querySelector('button').addEventListener('click', () => {
+            document.body.removeChild(mobileMenu);
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+        
+        console.log('=== Plataforma de Cursos de Desarrollo ===');
+        console.log('Bienvenido a la plataforma de aprendizaje');
+        console.log('Explora los cursos disponibles y comienza tu viaje en el desarrollo de software');
+    </script>
+</body>
+</html>

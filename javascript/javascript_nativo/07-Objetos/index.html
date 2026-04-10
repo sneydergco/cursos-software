@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Objetos JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Objetos, Objects, POO, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Objetos - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .object-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 7: Objetos</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Objetos en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina los objetos, la pieza fundamental para organizar datos y comportamientos
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Objetos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende a crear y manipular objetos para organizar tu código
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- Object Literal -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-cube text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Object Literal</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            La forma más común y concisa de crear objetos en JavaScript. Utiliza llaves {} para definir un objeto con propiedades y valores en una sola declaración. Es la sintaxis preferida para la mayoría de los casos por su claridad y simplicidad.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const producto = {
+    nombre: 'Monitor 20 pulgadas',
+    precio: 30,
+    disponible: true
+};</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Sintaxis concisa y legible</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Definición en una sola línea</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Soporta métodos y propiedades</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>ES6+ enhanced object literals</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Object Constructor -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-industry text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Object Constructor</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Método tradicional para crear objetos usando el constructor Object. Permite crear un objeto vacío y luego agregar propiedades dinámicamente. Es menos común que los object literals pero útil cuando se necesita construcción dinámica.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const producto = new Object();
+producto.nombre = 'Monitor';
+producto.precio = 30;
+producto.disponible = true;</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Programación orientada a objetos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Asignación dinámica</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Object Properties Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Propiedades y Métodos de Objetos</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué es un Objeto en JavaScript?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Un objeto es una colección de propiedades, donde cada propiedad es una asociación entre un nombre (o clave) y un valor. Los objetos son la estructura de datos fundamental en JavaScript y se utilizan para representar entidades del mundo real, configuraciones, datos estructurados y mucho más. JavaScript es un lenguaje orientado a objetos basado en prototipos.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> Los objetos en JavaScript son dinámicos - puedes agregar, eliminar o modificar propiedades en tiempo de ejecución. También pueden contener otros objetos (anidamiento) y funciones (métodos).
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Sintaxis de Propiedades:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">clave: valor</code>
+                                Formato básico
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">,</code>
+                                Separador de propiedades
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">{}</code>
+                                Delimitadores de objeto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">obj.clave</code>
+                                Acceso a propiedades
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Tipos de Valores:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">string</code>
+                                Textos y cadenas
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">number</code>
+                                Valores numéricos
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">boolean</code>
+                                Verdadero/falso
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">object</code>
+                                Objetos anidados
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la creación y manipulación de objetos
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Crear Objeto Simple</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Tu primer objeto con propiedades básicas</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const producto = {
+    nombre: "Monitor 20 pulgadas",
+    precio: 30,
+    disponible: true
+};</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Acceder a Propiedades</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Leer valores de un objeto</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>console.log(producto.nombre);
+console.log(producto.precio);
+console.log(producto.disponible);</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Modificar Propiedades</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Cambiar valores existentes</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>producto.precio = 25;
+producto.disponible = false;
+console.log(producto);</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Agregar Propiedades</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Añadir nuevas propiedades dinámicamente</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>producto.categoria = 'Computadoras';
+producto.calificacion = 5;
+console.log(producto);</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Eliminar Propiedades</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Remover propiedades de un objeto</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>delete producto.disponible;
+console.log(producto);
+console.log('disponible' in producto);</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Creador de Objetos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crea tu propio objeto interactivo</p>
+                        <div class="space-y-3">
+                            <input type="text" id="objName" placeholder="Nombre del objeto" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <input type="text" id="propKey" placeholder="Clave de propiedad" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <input type="text" id="propValue" placeholder="Valor de propiedad" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="createObject()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-plus mr-2"></i>Crear Objeto
+                            </button>
+                        </div>
+                        <div id="objResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../06-Booleans/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Booleans
+                </a>
+                <a href="../08-Arrays/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Arrays
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Exercise functions
+        function runExercise1() {
+            const producto = {
+                nombre: "Monitor 20 pulgadas",
+                precio: 30,
+                disponible: true
+            };
+            
+            console.log('Ejercicio 1 - Objeto creado:', producto);
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>Objeto:</strong><br>${JSON.stringify(producto, null, 2)}<br><strong>Tipo:</strong> ${typeof producto}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            const producto = {
+                nombre: "Monitor 20 pulgadas",
+                precio: 30,
+                disponible: true
+            };
+            
+            const nombre = producto.nombre;
+            const precio = producto.precio;
+            const disponible = producto.disponible;
+            
+            console.log('Ejercicio 2 - Acceso a propiedades:', nombre, precio, disponible);
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>nombre:</strong> ${nombre}<br><strong>precio:</strong> ${precio}<br><strong>disponible:</strong> ${disponible}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            const producto = {
+                nombre: "Monitor 20 pulgadas",
+                precio: 30,
+                disponible: true
+            };
+            
+            // Modificar propiedades
+            producto.precio = 25;
+            producto.disponible = false;
+            
+            console.log('Ejercicio 3 - Objeto modificado:', producto);
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>Objeto modificado:</strong><br>${JSON.stringify(producto, null, 2)}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            const producto = {
+                nombre: "Monitor 20 pulgadas",
+                precio: 30,
+                disponible: true
+            };
+            
+            // Agregar nuevas propiedades
+            producto.categoria = 'Computadoras';
+            producto.calificacion = 5;
+            
+            console.log('Ejercicio 4 - Propiedades agregadas:', producto);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>Objeto con nuevas propiedades:</strong><br>${JSON.stringify(producto, null, 2)}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            const producto = {
+                nombre: "Monitor 20 pulgadas",
+                precio: 30,
+                disponible: true
+            };
+            
+            // Eliminar propiedad
+            delete producto.disponible;
+            
+            const tieneDisponible = 'disponible' in producto;
+            
+            console.log('Ejercicio 5 - Propiedad eliminada:', producto);
+            console.log('Tiene disponible?:', tieneDisponible);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Objeto después de eliminar:</strong><br>${JSON.stringify(producto, null, 2)}<br><strong>Tiene 'disponible'?:</strong> ${tieneDisponible}`;
+            result.classList.remove('hidden');
+        }
+        
+        function createObject() {
+            const objName = document.getElementById('objName').value;
+            const propKey = document.getElementById('propKey').value;
+            const propValue = document.getElementById('propValue').value;
+            
+            if (!objName || !propKey || !propValue) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            // Crear objeto dinámicamente
+            const obj = {};
+            obj[propKey] = propValue;
+            
+            // Guardar en window para poder acceder después
+            window[objName] = obj;
+            
+            console.log(`Objeto '${objName}' creado:`, obj);
+            
+            const result = document.getElementById('objResult');
+            result.innerHTML = `<strong>Objeto '${objName}':</strong><br>${JSON.stringify(obj, null, 2)}<br><strong>Acceso:</strong> window.${objName}.${propKey}`;
+            result.classList.remove('hidden');
+            
+            // Clear inputs
+            document.getElementById('objName').value = '';
+            document.getElementById('propKey').value = '';
+            document.getElementById('propValue').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

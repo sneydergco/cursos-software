@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de DOM JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, DOM, Document Object Model, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>DOM - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .dom-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .element-tag {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 2px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 13: DOM</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Document Object Model en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Manipula elementos HTML y crea interfaces dinámicas con JavaScript
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría del DOM</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende a acceder y manipular elementos del documento HTML
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- document Object -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-file-code text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">document</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            El objeto principal que representa el documento HTML completo y sirve como punto de entrada para acceder a todos los elementos del DOM
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>console.log(document);
+console.log(document.URL);
+console.log(document.domain);</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Punto de entrada al DOM</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Acceso a propiedades del documento</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Representación del árbol DOM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Selectors -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-mouse-pointer text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Selectores</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Métodos modernos y clásicos para seleccionar elementos específicos del DOM de manera eficiente
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>document.getElementById('id');
+document.querySelector('.class');
+document.querySelectorAll('div');</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Por ID, clase, etiqueta</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Selectores CSS avanzados</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Consultas complejas y anidadas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DOM Properties Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Propiedades y Métodos del DOM</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué es el DOM?</h4>
+                    <p class="text-gray-600 mb-4">
+                        El Document Object Model (DOM) es una interfaz de programación que representa los documentos HTML y XML como una estructura de árbol. Cada nodo del árbol representa una parte del documento, permitiendo que JavaScript acceda y manipule dinámicamente el contenido, estructura y estilo de las páginas web.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> El DOM convierte un documento HTML en una estructura de objetos que JavaScript puede leer, modificar y extender. Esta representación permite crear aplicaciones web dinámicas e interactivas.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Propiedades Globales:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">document.URL</code>
+                                URL completa actual
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">document.domain</code>
+                                Dominio del sitio
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">document.head</code>
+                                Elemento head del documento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">document.body</code>
+                                Elemento body del documento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-red-100 text-red-600 px-2 py-1 rounded mr-2">document.title</code>
+                                Título de la página
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded mr-2">document.charset</code>
+                                Codificación de caracteres
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Colecciones de Elementos:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">document.forms</code>
+                                Colección de formularios
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">document.links</code>
+                                Enlaces con atributo href
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">document.images</code>
+                                Todas las imágenes del documento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">document.scripts</code>
+                                Scripts del documento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-red-100 text-red-600 px-2 py-1 rounded mr-2">document.anchors</code>
+                                Anclas del documento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded mr-2">document.embeds</code>
+                                Elementos embed
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Métodos de Selección:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-blue-600 text-sm">getElementById()</code>
+                            <p class="text-xs text-gray-600 mt-1">Selecciona por ID único</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-green-600 text-sm">getElementsByClassName()</code>
+                            <p class="text-xs text-gray-600 mt-1">Selecciona por clase</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-purple-600 text-sm">getElementsByTagName()</code>
+                            <p class="text-xs text-gray-600 mt-1">Selecciona por etiqueta</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-yellow-600 text-sm">querySelector()</code>
+                            <p class="text-xs text-gray-600 mt-1">Selector CSS moderno</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-red-600 text-sm">querySelectorAll()</code>
+                            <p class="text-xs text-gray-600 mt-1">Múltiples elementos</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-indigo-600 text-sm">getElementsByName()</code>
+                            <p class="text-xs text-gray-600 mt-1">Selecciona por name</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la manipulación del DOM con ejemplos interactivos
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Propiedades del Documento</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Explorar propiedades básicas del documento</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- El JavaScript accede al documento completo --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;DOM - JavaScript Moderno&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Contenido de la página --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">El JavaScript accede a las propiedades del documento actual</p>
+                        </div>
+                        
+                        <!-- JavaScript Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">JavaScript:</h4>
+                            <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                                <pre>console.log(document.URL);
+console.log(document.domain);
+console.log(document.title);</pre>
+                            </div>
+                        </div>
+                        
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Colecciones del DOM</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Acceder a colecciones de elementos</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- Elementos en la página actual --&gt;
+&lt;form&gt;&lt;/form&gt;  &lt;!-- Formularios --&gt;
+&lt;a href="#"&gt;Enlace&lt;/a&gt;  &lt;!-- Links --&gt;
+&lt;img src="image.jpg"&gt;  &lt;!-- Imágenes --&gt;
+&lt;script&gt;...&lt;/script&gt;  &lt;!-- Scripts --&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">El JavaScript accede a todas las colecciones del documento actual</p>
+                        </div>
+                        
+                        <!-- JavaScript Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">JavaScript:</h4>
+                            <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                                <pre>console.log(document.forms);
+console.log(document.links);
+console.log(document.images);</pre>
+                            </div>
+                        </div>
+                        
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">getElementById</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Seleccionar elementos por ID único</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- Elemento oculto para pruebas --&gt;
+&lt;h1 id="titulo" style="display:none;"&gt;
+    Título de Prueba
+&lt;/h1&gt;
+
+&lt;!-- Elementos visibles en la página --&gt;
+&lt;h1&gt;Document Object Model en JavaScript&lt;/h1&gt;
+&lt;h2&gt;Teoría del DOM&lt;/h2&gt;
+&lt;h2&gt;Ejercicios Prácticos&lt;/h2&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">getElementById busca el elemento con ID='titulo'</p>
+                        </div>
+                        
+                        <!-- JavaScript Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">JavaScript:</h4>
+                            <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                                <pre>const titulo = document.getElementById('titulo');
+console.log(titulo.textContent);</pre>
+                            </div>
+                        </div>
+                        
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">querySelector</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Selector CSS moderno para un elemento</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- Elementos H1 en la página actual --&gt;
+&lt;h1&gt;Document Object Model en JavaScript&lt;/h1&gt;
+&lt;h1&gt;Teoría del DOM&lt;/h1&gt;
+&lt;h1&gt;Ejercicios Prácticos&lt;/h1&gt;
+
+&lt;!-- Otros elementos --&gt;
+&lt;h2&gt;Subtítulos&lt;/h2&gt;
+&lt;p&gt;Párrafos&lt;/p&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">querySelector('h1') selecciona el PRIMER elemento h1 encontrado</p>
+                        </div>
+                        
+                        <!-- JavaScript Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">JavaScript:</h4>
+                            <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                                <pre>const primerH1 = document.querySelector('h1');
+console.log(primerH1.textContent);</pre>
+                            </div>
+                        </div>
+                        
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">querySelectorAll</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Seleccionar múltiples elementos con CSS</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- Botones en la página actual --&gt;
+&lt;button onclick="runExercise1()"&gt;Ejecutar Código&lt;/button&gt;
+&lt;button onclick="runExercise2()"&gt;Ejecutar Código&lt;/button&gt;
+&lt;button onclick="runExercise3()"&gt;Ejecutar Código&lt;/button&gt;
+&lt;button onclick="runExercise4()"&gt;Ejecutar Código&lt;/button&gt;
+&lt;button onclick="runExercise5()"&gt;Ejecutar Código&lt;/button&gt;
+&lt;button onclick="explorarDOM()"&gt;Explorar Propiedad&lt;/button&gt;
+
+&lt;!-- Botón de navegación --&gt;
+&lt;a href="../../../index.html" class="bg-primary"&gt;Volver al Inicio&lt;/a&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">querySelectorAll('button') selecciona TODOS los botones de la página</p>
+                        </div>
+                        
+                        <!-- JavaScript Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">JavaScript:</h4>
+                            <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                                <pre>const botones = document.querySelectorAll('button');
+console.log(`Botones: ${botones.length}`);</pre>
+                            </div>
+                        </div>
+                        
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Explorador de DOM</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Explora propiedades del DOM interactivo</p>
+                        
+                        <!-- HTML Code -->
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-dark mb-2 text-sm">HTML de Referencia:</h4>
+                            <div class="code-block rounded-lg p-3 text-gray-300 font-code text-xs mb-4">
+                                <pre>&lt;!-- Elementos en la página actual --&gt;
+&lt;form&gt;&lt;/form&gt;  &lt;!-- Para document.forms --&gt;
+&lt;a href="#"&gt;Enlace&lt;/a&gt;  &lt;!-- Para document.links --&gt;
+&lt;img src="image.jpg"&gt;  &lt;!-- Para document.images --&gt;
+
+&lt;!-- Propiedades del documento --&gt;
+&lt;title&gt;DOM - JavaScript Moderno&lt;/title&gt;  &lt;!-- Para document.title --&gt;</pre>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">El explorador accede a propiedades reales del documento</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <select id="domSelector" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Selecciona una propiedad</option>
+                                <option value="URL">document.URL</option>
+                                <option value="domain">document.domain</option>
+                                <option value="title">document.title</option>
+                                <option value="forms">document.forms.length</option>
+                                <option value="links">document.links.length</option>
+                                <option value="images">document.images.length</option>
+                            </select>
+                            <button onclick="explorarDOM()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-search mr-2"></i>Explorar Propiedad
+                            </button>
+                        </div>
+                        <div id="domResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../12-ArrayMethods/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Array Methods
+                </a>
+                <a href="../14-Eventos/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Eventos
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Hidden elements for DOM exercises -->
+    <!-- Exercise 1: Document properties -->
+    <div id="docProps" style="display:none;">
+        <h1>Título del Documento</h1>
+        <p>Contenido de prueba para propiedades del documento</p>
+    </div>
+    
+    <!-- Exercise 2: Collections -->
+    <div id="collections" style="display:none;">
+        <form id="testForm">
+            <input type="text" name="testInput">
+        </form>
+        <a href="#" id="testLink">Enlace de prueba</a>
+        <img src="test.jpg" id="testImage" alt="Imagen de prueba">
+        <script>console.log('test');</script>
+    </div>
+    
+    <!-- Exercise 3: getElementById -->
+    <h1 id="titulo" style="display:none;">Título de Prueba</h1>
+    
+    <!-- Exercise 4: querySelector -->
+    <div id="querySelectorTest" style="display:none;">
+        <h1>Primer H1</h1>
+        <h2>Subtítulo</h2>
+        <p>Párrafo de prueba</p>
+    </div>
+    
+    <!-- Exercise 5: querySelectorAll -->
+    <div id="querySelectorAllTest" style="display:none;">
+        <button class="btn">Botón 1</button>
+        <button class="btn">Botón 2</button>
+        <button class="btn">Botón 3</button>
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Exercise functions
+        function runExercise1() {
+            console.log('=== Propiedades del Documento ===');
+            const url = document.URL;
+            const domain = document.domain;
+            const title = document.title;
+            
+            console.log('URL:', url);
+            console.log('Domain:', domain);
+            console.log('Title:', title);
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>Propiedades del Documento:</strong><br><span class="element-tag">URL</span> ${url.substring(0, 50)}...<br><span class="element-tag">Domain</span> ${domain}<br><span class="element-tag">Title</span> ${title}<br><strong>En consola:</strong> Verás valores completos`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            console.log('=== Colecciones del DOM ===');
+            const forms = document.forms;
+            const links = document.links;
+            const images = document.images;
+            
+            console.log('Forms:', forms);
+            console.log('Links:', links);
+            console.log('Images:', images);
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>Colecciones del DOM:</strong><br><span class="element-tag">Forms</span> ${forms.length} formularios<br><span class="element-tag">Links</span> ${links.length} enlaces<br><span class="element-tag">Images</span> ${images.length} imágenes<br><strong>En consola:</strong> Verás colecciones HTML`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            console.log('=== getElementById ===');
+            const titulo = document.getElementById('titulo');
+            const textContent = titulo ? titulo.textContent : 'No encontrado';
+            
+            console.log('Elemento por ID:', titulo);
+            console.log('Contenido:', textContent);
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>getElementById('titulo'):</strong><br><span class="element-tag">Elemento</span> ${titulo ? 'Encontrado' : 'No encontrado'}<br><span class="element-tag">Contenido</span> "${textContent}"<br><strong>En consola:</strong> Verás el elemento y su contenido`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            console.log('=== querySelector ===');
+            const primerH1 = document.querySelector('h1');
+            const textContent = primerH1 ? primerH1.textContent : 'No encontrado';
+            
+            console.log('Primer H1:', primerH1);
+            console.log('Contenido:', textContent);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>querySelector('h1'):</strong><br><span class="element-tag">Elemento</span> ${primerH1 ? 'Encontrado' : 'No encontrado'}<br><span class="element-tag">Contenido</span> "${textContent.substring(0, 30)}..."<br><strong>En consola:</strong> Verás el elemento H1`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            console.log('=== querySelectorAll ===');
+            const botones = document.querySelectorAll('button');
+            const botonesLength = botones.length;
+            
+            console.log('Todos los botones:', botones);
+            console.log('Cantidad:', botonesLength);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>querySelectorAll('button'):</strong><br><span class="element-tag">Botones</span> ${botonesLength} encontrados<br><span class="element-tag">Tipo</span> NodeList<br><strong>En consola:</strong> Verás NodeList de botones`;
+            result.classList.remove('hidden');
+        }
+        
+        function explorarDOM() {
+            const selector = document.getElementById('domSelector').value;
+            
+            if (!selector) {
+                alert('Por favor selecciona una propiedad');
+                return;
+            }
+            
+            console.log(`=== Explorando: document.${selector} ===`);
+            
+            let resultado;
+            let tipo;
+            
+            switch(selector) {
+                case 'URL':
+                    resultado = document.URL;
+                    tipo = 'string';
+                    break;
+                case 'domain':
+                    resultado = document.domain;
+                    tipo = 'string';
+                    break;
+                case 'title':
+                    resultado = document.title;
+                    tipo = 'string';
+                    break;
+                case 'forms':
+                    resultado = document.forms.length;
+                    tipo = 'number';
+                    break;
+                case 'links':
+                    resultado = document.links.length;
+                    tipo = 'number';
+                    break;
+                case 'images':
+                    resultado = document.images.length;
+                    tipo = 'number';
+                    break;
+            }
+            
+            console.log(`document.${selector}:`, resultado);
+            
+            const result = document.getElementById('domResult');
+            result.innerHTML = `<strong>document.${selector}:</strong><br><span class="element-tag">${tipo}</span> ${resultado}<br><strong>Valor completo:</strong> ${typeof resultado === 'string' ? resultado.substring(0, 50) + '...' : resultado}<br><strong>En consola:</strong> Verás el valor completo`;
+            result.classList.remove('hidden');
+            
+            // Clear selector
+            document.getElementById('domSelector').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

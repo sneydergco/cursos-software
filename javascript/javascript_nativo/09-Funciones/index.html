@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Funciones JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Funciones, Functions, Programación, Reutilización">
+    <meta name="author" content="Emerson Galeano">
+    <title>Funciones - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .function-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 9: Funciones</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Funciones en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina las funciones para crear código reutilizable y organizado
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Funciones</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende las diferentes formas de crear y usar funciones en JavaScript
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- Function Declaration -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-code text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Declaración de Función</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Forma tradicional y clásica de declarar funciones usando la palabra reservada function. Tiene hoisting, lo que significa que puede ser llamada antes de su declaración en el código. Es la sintaxis más antigua pero sigue siendo muy utilizada por su claridad.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>function sumar() {
+    console.log(2 + 2);
+}
+sumar(); // Llamada a la función</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Function hoisting completo</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Sintaxis clásica y legible</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Nombre de función opcional</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Usada en todos los contextos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Function Expression -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-equals text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Expresión de Función</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Función anónima asignada a una variable como una expresión. No tiene hoisting, solo puede ser usada después de su asignación. Es más flexible y permite patrones como funciones autoinvocadas (IIFE) y callbacks.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>const sumar2 = function() {
+    console.log(3 + 3);
+}
+sumar2(); // Llamada a la función</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Asignación a variable/constante</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Sin function hoisting</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Función anónima por defecto</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Ideal para callbacks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Function Uses Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Conceptos y Usos de Funciones</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué es una Función en JavaScript?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Una función es un bloque de código reutilizable que realiza una tarea específica. Las funciones son ciudadanos de primera clase en JavaScript, lo que significa que pueden ser asignadas a variables, pasadas como argumentos a otras funciones y retornadas desde otras funciones. Son fundamentales para la programación estructurada y funcional.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> Las funciones en JavaScript crean su propio scope (ámbito) y contexto de ejecución. Cada llamada a función crea un nuevo contexto con sus propias variables locales, permitiendo encapsulación y reutilización de código.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Ventajas Principales:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-recycle text-green-500 mr-2"></i>
+                                <span>Reutilizables</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-sort-amount-down text-blue-500 mr-2"></i>
+                                <span>Código organizado</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-wrench text-purple-500 mr-2"></i>
+                                <span>Fácil mantenimiento</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-shield-alt text-yellow-500 mr-2"></i>
+                                <span>Encapsulamiento</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Casos de Uso:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                <span>Validación de formularios</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                                <span>Envío de datos al servidor</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                                <span>Cálculos matemáticos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-yellow-500 mr-2"></i>
+                                <span>Manipulación del DOM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Function Benefits Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Beneficios de las Funciones</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Ventajas Principales:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-recycle text-green-500 mr-2"></i>
+                                <span>Reutilizables</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-sort-amount-down text-blue-500 mr-2"></i>
+                                <span>Código organizado</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-wrench text-purple-500 mr-2"></i>
+                                <span>Fácil mantenimiento</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-shield-alt text-yellow-500 mr-2"></i>
+                                <span>Encapsulamiento</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Casos de Uso:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                <span>Validación de formularios</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                                <span>Envío de datos al servidor</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                                <span>Cálculos matemáticos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-yellow-500 mr-2"></i>
+                                <span>Manipulación del DOM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica la creación y uso de diferentes tipos de funciones
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Función Simple</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Tu primera función con declaración</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>function sumar() {
+    console.log(2 + 2);
+}
+sumar();</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Expresión de Función</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Función asignada a constante</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const sumar2 = function() {
+    console.log(3 + 3);
+}
+sumar2();</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Función con Parámetros</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Función que acepta argumentos</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>function saludar(nombre) {
+    console.log('Hola ' + nombre);
+}
+saludar('Juan');</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Función con Return</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Función que devuelve un valor</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>function multiplicar(a, b) {
+    return a * b;
+}
+const resultado = multiplicar(5, 3);</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Arrow Function</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Sintaxis moderna y concisa</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const dividir = (a, b) => {
+    return a / b;
+};
+console.log(dividir(10, 2));</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Creador de Funciones</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Crea tu propia función interactiva</p>
+                        <div class="space-y-3">
+                            <input type="text" id="funcName" placeholder="Nombre de la función" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <input type="text" id="funcParams" placeholder="Parámetros (ej: a, b)" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <input type="text" id="funcBody" placeholder="Cuerpo (ej: return a + b)" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="createFunction()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-plus mr-2"></i>Crear Función
+                            </button>
+                        </div>
+                        <div id="funcResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../08-Arrays/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Arrays
+                </a>
+                <a href="../10-Estructuras/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Estructuras
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Esperar a que el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Exercise functions
+        function runExercise1() {
+            function sumar() {
+                console.log(2 + 2);
+                return 2 + 2;
+            }
+            
+            const resultado = sumar();
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>Función:</strong> function sumar() { console.log(2 + 2); }<br><strong>Llamada:</strong> sumar()<br><strong>Resultado:</strong> ${resultado}<br><strong>En consola:</strong> Verás el resultado 4`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            const sumar2 = function() {
+                console.log(3 + 3);
+                return 3 + 3;
+            }
+            
+            const resultado = sumar2();
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>Función:</strong> const sumar2 = function() { console.log(3 + 3); }<br><strong>Llamada:</strong> sumar2()<br><strong>Resultado:</strong> ${resultado}<br><strong>En consola:</strong> Verás el resultado 6`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            function saludar(nombre) {
+                console.log('Hola ' + nombre);
+                return 'Hola ' + nombre;
+            }
+            
+            const resultado = saludar('Juan');
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>Función:</strong> function saludar(nombre) { console.log('Hola ' + nombre); }<br><strong>Llamada:</strong> saludar('Juan')<br><strong>Resultado:</strong> "${resultado}"<br><strong>En consola:</strong> Verás "Hola Juan"`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            function multiplicar(a, b) {
+                return a * b;
+            }
+            
+            const resultado = multiplicar(5, 3);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>Función:</strong> function multiplicar(a, b) { return a * b; }<br><strong>Llamada:</strong> multiplicar(5, 3)<br><strong>Resultado:</strong> ${resultado}<br><strong>Con return:</strong> La función devuelve el valor`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            const dividir = (a, b) => {
+                return a / b;
+            }
+            
+            const resultado = dividir(10, 2);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Función:</strong> const dividir = (a, b) => { return a / b; }<br><strong>Llamada:</strong> dividir(10, 2)<br><strong>Resultado:</strong> ${resultado}<br><strong>Arrow Function:</strong> Sintaxis moderna ES6`;
+            result.classList.remove('hidden');
+        }
+        
+        function createFunction() {
+            const funcName = document.getElementById('funcName').value;
+            const funcParams = document.getElementById('funcParams').value;
+            const funcBody = document.getElementById('funcBody').value;
+            
+            if (!funcName || !funcBody) {
+                console.log('Por favor completa el nombre y el cuerpo de la función');
+                return;
+            }
+            
+            try {
+                // Crear la función dinámicamente
+                let funcString;
+                if (funcParams) {
+                    funcString = `function ${funcName}(${funcParams}) { ${funcBody} }`;
+                } else {
+                    funcString = `function ${funcName}() { ${funcBody} }`;
+                }
+                
+                // Crear la función usando Function constructor (más seguro que eval)
+                try {
+                    const func = new Function(funcParams || '', funcBody);
+                    window[funcName] = func;
+                } catch (e) {
+                    throw new Error('Error al crear la función: ' + e.message);
+                }
+                
+                // Obtener la función del window
+                const func = window[funcName];
+                
+                // Probar la función si no tiene parámetros
+                let resultado;
+                if (!funcParams) {
+                    resultado = func();
+                }
+                
+                console.log(`Función '${funcName}' creada:`, func);
+                
+                const result = document.getElementById('funcResult');
+                result.innerHTML = `<strong>Función creada:</strong><br><code>${funcString}</code><br><strong>Tipo:</strong> ${typeof func}<br><strong>Disponible en:</strong> window.${funcName}()`;
+                result.classList.remove('hidden');
+                
+                // Clear inputs
+                document.getElementById('funcName').value = '';
+                document.getElementById('funcParams').value = '';
+                document.getElementById('funcBody').value = '';
+                
+            } catch (error) {
+                console.error('Error al crear la función:', error.message);
+            }
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+        }); // Cerrar DOMContentLoaded listener
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

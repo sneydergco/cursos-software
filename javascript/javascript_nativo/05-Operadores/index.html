@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Operadores JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Operadores, Aritméticos, Comparación, Lógicos, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Operadores - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 5: Operadores</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Operadores en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina los operadores aritméticos, de comparación y lógicos esenciales
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Operadores</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende los diferentes tipos de operadores y su uso en JavaScript
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+                <!-- Aritméticos -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-calculator text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Aritméticos</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Operadores matemáticos fundamentales que realizan cálculos aritméticos sobre valores numéricos. JavaScript sigue las reglas de precedencia de operadores matemáticos estándar y maneja automáticamente la conversión de tipos cuando es necesario.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>let suma = 5 + 3;
+let resta = 10 - 4;
+let mult = 6 * 2;</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-plus text-green-500 mr-2"></i>
+                                <span>Suma (+) - También concatena strings</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-minus text-green-500 mr-2"></i>
+                                <span>Resta (-) - También negación unaria</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-times text-green-500 mr-2"></i>
+                                <span>Multiplicación (*)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-divide text-green-500 mr-2"></i>
+                                <span>División (/) - Retorna NaN si divide por 0</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-percentage text-green-500 mr-2"></i>
+                                <span>Módulo (%) - Resto de división</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-less-than text-green-500 mr-2"></i>
+                                <span>Menor que (<)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-greater-equal text-green-500 mr-2"></i>
+                                <span>Mayor o igual (>=)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-less-equal text-green-500 mr-2"></i>
+                                <span>Menor o igual (<=)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-equals text-green-500 mr-2"></i>
+                                <span>Igual estricto (===)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-not-equal text-green-500 mr-2"></i>
+                                <span>Diferente estricto (!==)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparación -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-balance-scale text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Comparación</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Operadores que comparan dos valores y devuelven un booleano (true/false). JavaScript ofrece operadores de comparación estricta (===, !==) y no estricta (==, !=), siendo los estrictos los recomendados para evitar conversiones de tipo inesperadas.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>5 > 3;  // true
+10 < 5; // false
+5 === 5; // true</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-greater-than text-green-500 mr-2"></i>
+                                <span>Mayor que (>)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-less-than text-green-500 mr-2"></i>
+                                <span>Menor que (<)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-equals text-green-500 mr-2"></i>
+                                <span>Igual a (===)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lógicos -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-project-diagram text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Lógicos</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Operadores para combinar expresiones lógicas
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>true && false; // false
+true || false; // true
+!true; // false</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-and text-green-500 mr-2"></i>
+                                <span>AND (&&)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-or text-green-500 mr-2"></i>
+                                <span>OR (||)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-not text-green-500 mr-2"></i>
+                                <span>NOT (!)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Operators Table Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Operadores en JavaScript</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué son los Operadores?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Los operadores son símbolos especiales que realizan operaciones sobre operandos (valores y variables). JavaScript proporciona varios tipos de operadores que permiten realizar cálculos matemáticos, comparaciones, asignaciones y operaciones lógicas. Los operadores tienen una precedencia específica que determina el orden en que se evalúan en expresiones complejas.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> La precedencia de operadores determina qué operador se evalúa primero. Por ejemplo, en <code>2 + 3 * 4</code>, la multiplicación se realiza antes que la suma, resultando en 14, no 20.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Aritméticos:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">+</code>
+                                Suma y concatenación
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">-</code>
+                                Resta y negación
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">*</code>
+                                Multiplicación
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">/</code>
+                                División
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">%</code>
+                                Módulo (resto)
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">**</code>
+                                Exponente
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">++</code>
+                                Incremento
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">--</code>
+                                Decremento
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Comparación:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">===</code>
+                                Igual estricto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">!==</code>
+                                Diferente estricto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">==</code>
+                                Igual no estricto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">!=</code>
+                                Diferente no estricto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">></code>
+                                Mayor que
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">>=</code>
+                                Mayor o igual
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2"><</code>
+                                Menor que
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2"><=</code>
+                                Menor o igual
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Lógicos y Asignación:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">&&</code>
+                                AND lógico
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">||</code>
+                                OR lógico
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">!</code>
+                                NOT lógico
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">=</code>
+                                Asignación
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">+=</code>
+                                Suma y asigna
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">-=</code>
+                                Resta y asigna
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">*=</code>
+                                Multiplica y asigna
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-gray-200 px-2 py-1 rounded mr-2">/=</code>
+                                Divide y asigna
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Precedencia de Operadores (Mayor a Menor):</h4>
+                    <div class="bg-white rounded-lg p-4 overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-3 py-2 text-left">Precedencia</th>
+                                    <th class="px-3 py-2 text-center">Operadores</th>
+                                    <th class="px-3 py-2 text-left">Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">20</td>
+                                    <td class="px-3 py-2 text-center"><code>()</code></td>
+                                    <td class="px-3 py-2">Agrupación</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">18</td>
+                                    <td class="px-3 py-2 text-center"><code>++ --</code></td>
+                                    <td class="px-3 py-2">Incremento/Decremento</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">17</td>
+                                    <td class="px-3 py-2 text-center"><code>!</code></td>
+                                    <td class="px-3 py-2">NOT lógico</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">16</td>
+                                    <td class="px-3 py-2 text-center"><code>**</code></td>
+                                    <td class="px-3 py-2">Exponente</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">14</td>
+                                    <td class="px-3 py-2 text-center"><code>* / %</code></td>
+                                    <td class="px-3 py-2">Multiplicación/División/Módulo</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">13</td>
+                                    <td class="px-3 py-2 text-center"><code>+ -</code></td>
+                                    <td class="px-3 py-2">Suma/Resta</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">11</td>
+                                    <td class="px-3 py-2 text-center"><code>< <= > >=</code></td>
+                                    <td class="px-3 py-2">Comparación</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">10</td>
+                                    <td class="px-3 py-2 text-center"><code>== != === !==</code></td>
+                                    <td class="px-3 py-2">Igualdad</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">6</td>
+                                    <td class="px-3 py-2 text-center"><code>&&</code></td>
+                                    <td class="px-3 py-2">AND lógico</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-3 py-2">5</td>
+                                    <td class="px-3 py-2 text-center"><code>||</code></td>
+                                    <td class="px-3 py-2">OR lógico</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">3</td>
+                                    <td class="px-3 py-2 text-center"><code>= += -= *= /=</code></td>
+                                    <td class="px-3 py-2">Asignación</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Coerción de Tipos en Operadores:</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-red-50 rounded-lg p-3">
+                            <h5 class="text-red-700 font-semibold mb-2 text-sm">❌ Operadores No Estrictos (Evitar):</h5>
+                            <ul class="text-xs text-gray-600 space-y-1">
+                                <li>• <code>5 == '5'</code> → true (convierte string a number)</li>
+                                <li>• <code>0 == false</code> → true (convierte boolean a number)</li>
+                                <li>• <code>'' == false</code> → true (convierte ambos a false)</li>
+                                <li>• <code>null == undefined</code> → true (valores nulos iguales)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-3">
+                            <h5 class="text-green-700 font-semibold mb-2 text-sm">✅ Operadores Estrictos (Recomendado):</h5>
+                            <ul class="text-xs text-gray-600 space-y-1">
+                                <li>• <code>5 === '5'</code> → false (tipos diferentes)</li>
+                                <li>• <code>0 === false</code> → false (number vs boolean)</li>
+                                <li>• <code>'' === false</code> → false (string vs boolean)</li>
+                                <li>• <code>null === undefined</code> → false (tipos diferentes)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="font-semibold text-dark mb-3">Operadores Especiales:</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-blue-600 text-sm">Ternario: condition ? value1 : value2</code>
+                            <p class="text-xs text-gray-600 mt-1">If-else en una línea</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-green-600 text-sm">Nulish: value ?? defaultValue</code>
+                            <p class="text-xs text-gray-600 mt-1">Operador de fusión nula (ES2020)</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-purple-600 text-sm">Spread: ...array</code>
+                            <p class="text-xs text-gray-600 mt-1">Expandir elementos (ES6)</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <code class="text-yellow-600 text-sm">Optional Chaining: obj?.prop</code>
+                            <p class="text-xs text-gray-600 mt-1">Acceso seguro (ES2020)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica con diferentes tipos de operadores
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operadores Mayor/Menor</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Comparación de valores numéricos</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const numero1 = 20;
+const numero2 = "20";
+const numero3 = 30;
+console.log(numero1 > numero3);</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operadores de Igualdad</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Diferencia entre == y ===</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const a = 20;
+const b = "20";
+console.log(a == b);  // true
+console.log(a === b); // false</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operadores Aritméticos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Operaciones matemáticas básicas</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const a = 10, b = 3;
+console.log(a + b); // 13
+console.log(a % b); // 1 (resto)</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operadores Lógicos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Combinación de condiciones</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const mayorEdad = true;
+const tieneLicencia = false;
+console.log(mayorEdad && tieneLicencia);</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operador de Asignación</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Asignación y operadores compuestos</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>let x = 10;
+x += 5; // x = x + 5
+x *= 2; // x = x * 2
+console.log(x);</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Calculadora de Operadores</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Prueba diferentes operadores</p>
+                        <div class="space-y-3">
+                            <input type="number" id="val1" placeholder="Valor 1" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <select id="operator" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="+">Suma (+)</option>
+                                <option value="-">Resta (-)</option>
+                                <option value="*">Multiplicación (*)</option>
+                                <option value="/">División (/)</option>
+                                <option value="%">Módulo (%)</option>
+                                <option value=">">Mayor que (>)</option>
+                                <option value="<">Menor que (<)</option>
+                                <option value="===">Igual (===)</option>
+                            </select>
+                            <input type="number" id="val2" placeholder="Valor 2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="calculateOperation()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-calculator mr-2"></i>Calcular
+                            </button>
+                        </div>
+                        <div id="opResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../04-Numeros/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Números
+                </a>
+                <a href="../06-Booleans/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Booleans
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Exercise functions
+        function runExercise1() {
+            const numero1 = 20;
+            const numero2 = "20";
+            const numero3 = 30;
+            
+            console.log('Ejercicio 1 - Mayor que:', numero1 > numero3);
+            console.log('Ejercicio 1 - Menor que:', numero3 > numero1);
+            
+            const result = document.getElementById('result1');
+            result.innerHTML = `<strong>${numero1} > ${numero3}:</strong> ${numero1 > numero3}<br><strong>${numero3} > ${numero1}:</strong> ${numero3 > numero1}<br><strong>Resultado:</strong> ${numero3 > numero1}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise2() {
+            const a = 20;
+            const b = "20";
+            
+            console.log('Ejercicio 2 - == (igual):', a == b);
+            console.log('Ejercicio 2 - === (estricto):', a === b);
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>${a} == "${b}":</strong> ${a == b}<br><strong>${a} === "${b}":</strong> ${a === b}<br><em>== convierte tipos, === no</em>`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            const a = 10, b = 3;
+            const suma = a + b;
+            const resta = a - b;
+            const mult = a * b;
+            const div = a / b;
+            const mod = a % b;
+            
+            console.log('Ejercicio 3 - Operaciones:', suma, resta, mult, div, mod);
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>Suma:</strong> ${a} + ${b} = ${suma}<br><strong>Resta:</strong> ${a} - ${b} = ${resta}<br><strong>Multiplicación:</strong> ${a} * ${b} = ${mult}<br><strong>División:</strong> ${a} / ${b} = ${div}<br><strong>Módulo:</strong> ${a} % ${b} = ${mod}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            const mayorEdad = true;
+            const tieneLicencia = false;
+            const tieneDinero = true;
+            
+            const andResult = mayorEdad && tieneLicencia;
+            const orResult = mayorEdad || tieneLicencia;
+            const notResult = !tieneLicencia;
+            
+            console.log('Ejercicio 4 - AND:', andResult);
+            console.log('Ejercicio 4 - OR:', orResult);
+            console.log('Ejercicio 4 - NOT:', notResult);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>AND (&&):</strong> ${mayorEdad} && ${tieneLicencia} = ${andResult}<br><strong>OR (||):</strong> ${mayorEdad} || ${tieneLicencia} = ${orResult}<br><strong>NOT (!):</strong> !${tieneLicencia} = ${notResult}`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            let x = 10;
+            const original = x;
+            x += 5; // x = x + 5
+            const afterAdd = x;
+            x *= 2; // x = x * 2
+            const final = x;
+            
+            console.log('Ejercicio 5 - Asignación:', original, afterAdd, final);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Original:</strong> ${original}<br><strong>Después += 5:</strong> ${afterAdd}<br><strong>Después *= 2:</strong> ${final}<br><em>Operadores de asignación compuesta</em>`;
+            result.classList.remove('hidden');
+        }
+        
+        function calculateOperation() {
+            const val1 = parseFloat(document.getElementById('val1').value);
+            const val2 = parseFloat(document.getElementById('val2').value);
+            const operator = document.getElementById('operator').value;
+            
+            if (isNaN(val1) || isNaN(val2)) {
+                alert('Por favor ingresa números válidos');
+                return;
+            }
+            
+            let result;
+            
+            switch(operator) {
+                case '+':
+                    result = val1 + val2;
+                    break;
+                case '-':
+                    result = val1 - val2;
+                    break;
+                case '*':
+                    result = val1 * val2;
+                    break;
+                case '/':
+                    result = val1 / val2;
+                    break;
+                case '%':
+                    result = val1 % val2;
+                    break;
+                case '>':
+                    result = val1 > val2;
+                    break;
+                case '<':
+                    result = val1 < val2;
+                    break;
+                case '===':
+                    result = val1 === val2;
+                    break;
+            }
+            
+            console.log(`Operación: ${val1} ${operator} ${val2} = ${result}`);
+            
+            const opResult = document.getElementById('opResult');
+            opResult.innerHTML = `<strong>Operación:</strong> ${val1} ${operator} ${val2}<br><strong>Resultado:</strong> ${result}<br><strong>Tipo:</strong> ${typeof result}`;
+            opResult.classList.remove('hidden');
+            
+            // Clear inputs
+            document.getElementById('val1').value = '';
+            document.getElementById('val2').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de Estructuras de Control JavaScript - Instructor Emerson Galeano">
+    <meta name="keywords" content="JavaScript, Estructuras, Control, Condicional, If, Else, Switch, Programación">
+    <meta name="author" content="Emerson Galeano">
+    <title>Estructuras de Control - JavaScript Moderno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'code': ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'primary': '#3B82F6',
+                        'secondary': '#8B5CF6',
+                        'accent': '#10B981',
+                        'dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #3B82F6;
+            color: #e2e8f0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3B82F6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #3B82F6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .flow-visual {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .iteration-step {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 0 2px;
+            color: #3B82F6;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark">JavaScript</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="../../../index.html" class="text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-home mr-2"></i>Inicio
+                    </a>
+                    <a href="#" target="_blank" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                        <i class="fas fa-user mr-2"></i>Instructor Emerson Galeano
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 space-x-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm">Módulo 10: Estructuras de Control</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Estructuras de Control en <span class="text-yellow-300">JavaScript</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    Domina el flujo de tu programa con condicionales y toma de decisiones
+                </p>
+                
+                <div class="flex justify-center space-x-4">
+                    <a href="#teoria" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-book mr-2"></i>Teoría
+                    </a>
+                    <a href="#practica" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        <i class="fas fa-laptop-code mr-2"></i>Práctica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Theory Section -->
+    <section id="teoria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Teoría de Estructuras de Control</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Aprende a controlar el flujo de ejecución de tu código con condicionales
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <!-- If Statement -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-code-branch text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">if</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Estructura fundamental que ejecuta un bloque de código solo si una condición específica se evalúa como verdadera (truthy). Es la base del control de flujo y permite tomar decisiones en el programa basadas en condiciones booleanas.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>if (condicion) {
+    // Código si es verdadero
+}</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Evaluación de condición truthy</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Ejecución única si es verdadera</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Base de todas las estructuras de control</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- If-Else Statement -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                        <div class="text-white">
+                            <i class="fas fa-code text-3xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">if-else</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Extensión del if que proporciona dos caminos de ejecución: uno para cuando la condición es verdadera y otro para cuando es falsa. Permite manejar ambos resultados posibles de una evaluación booleana de manera explícita.
+                        </p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm">
+                            <pre>if (condicion) {
+    // Código si es verdadero
+} else {
+    // Código si es falso
+}</pre>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Dos caminos mutuamente excluyentes</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Cobertura completa de casos</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Evita condiciones no manejadas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Control Flow Section -->
+            <div class="bg-gray-50 rounded-xl p-8">
+                <h3 class="text-2xl font-bold text-dark mb-6">Estructuras de Control</h3>
+                <div class="mb-8">
+                    <h4 class="font-semibold text-dark mb-4 text-lg">¿Qué son las Estructuras de Control?</h4>
+                    <p class="text-gray-600 mb-4">
+                        Las estructuras de control son mecanismos que permiten dirigir el flujo de ejecución de un programa. En lugar de ejecutar código secuencialmente línea por línea, las estructuras de control permiten tomar decisiones (condicionales) y repetir acciones (bucles) basándose en condiciones específicas. Son fundamentales para crear programas dinámicos e interactivos.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-700">
+                            <strong>Concepto clave:</strong> JavaScript evalúa las condiciones usando coerción booleana, convirtiendo valores a true/false según las reglas de truthy/falsy. Esto permite usar diferentes tipos de datos en condiciones pero requiere entender bien las conversiones.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Condicionales Simples:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-blue-100 text-blue-600 px-2 py-1 rounded mr-2">if</code>
+                                Una sola condición
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-green-100 text-green-600 px-2 py-1 rounded mr-2">if-else</code>
+                                Dos caminos
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-purple-100 text-purple-600 px-2 py-1 rounded mr-2">if-else if-else</code>
+                                Múltiples condiciones
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark mb-3">Estructuras Avanzadas:</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <code class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded mr-2">switch</code>
+                                Múltiples casos
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-red-100 text-red-600 px-2 py-1 rounded mr-2">operador ternario</code>
+                                Condicional compacto
+                            </li>
+                            <li class="flex items-center">
+                                <code class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded mr-2">short-circuit</code>
+                                Evaluación corta
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Section -->
+    <section id="practica" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Ejercicios Prácticos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Practica las estructuras de control con ejemplos reales
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Exercise 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4">
+                        <h3 class="text-white font-bold text-lg">If Simple</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Condición básica con if</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const puntaje = 1000;
+if(puntaje == 1000) {
+    console.log("Si es igual!");
+}</pre>
+                        </div>
+                        <button onclick="runExercise1()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result1" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-white font-bold text-lg">If-Else</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Dos caminos posibles</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const edad = 18;
+if(edad >= 18) {
+    console.log("Eres mayor");
+} else {
+    console.log("Eres menor");
+}</pre>
+                        </div>
+                        <button onclick="runExercise2()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result2" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 p-4">
+                        <h3 class="text-white font-bold text-lg">If-Else If-Else</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Múltiples condiciones</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const nota = 85;
+if(nota >= 90) {
+    console.log("Excelente");
+} else if(nota >= 80) {
+    console.log("Bueno");
+} else {
+    console.log("Regular");
+}</pre>
+                        </div>
+                        <button onclick="runExercise3()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result3" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Operador Ternario</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Condición compacta en una línea</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const edad = 20;
+const mensaje = edad >= 18 ? 
+    "Mayor de edad" : "Menor de edad";
+console.log(mensaje);</pre>
+                        </div>
+                        <button onclick="runExercise4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result4" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-rose-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Switch</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Múltiples casos con switch</p>
+                        <div class="code-block rounded-lg p-4 text-gray-300 font-code text-sm mb-4">
+                            <pre>const dia = "lunes";
+switch(dia) {
+    case "lunes":
+        console.log("Inicio de semana");
+        break;
+    case "viernes":
+        console.log("Fin de semana");
+        break;
+}</pre>
+                        </div>
+                        <button onclick="runExercise5()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-play mr-2"></i>Ejecutar Código
+                        </button>
+                        <div id="result5" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Exercise -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-4">
+                        <h3 class="text-white font-bold text-lg">Validador de Edad</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Prueba diferentes condiciones de edad</p>
+                        <div class="space-y-3">
+                            <input type="number" id="edadInput" placeholder="Ingresa tu edad" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="validarEdad()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                                <i class="fas fa-check mr-2"></i>Validar Edad
+                            </button>
+                        </div>
+                        <div id="edadResult" class="mt-4 p-3 bg-gray-100 rounded-lg text-sm font-mono hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Console Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Consola de JavaScript</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Abre la consola del navegador (F12) para ver los resultados de los ejercicios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm">JavaScript Console</span>
+                    </div>
+                    <div class="text-green-400 font-code text-sm">
+                        <p>// Presiona F12 para abrir la consola del navegador</p>
+                        <p>// Todos los resultados de los ejercicios aparecerán aquí</p>
+                        <p>// También puedes ejecutar tus propios comandos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Navigation -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="../09-Funciones/index.html" class="flex items-center text-gray-700 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Anterior: Funciones
+                </a>
+                <a href="../11-Iteradores/index.html" class="flex items-center bg-primary text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">
+                    Siguiente: Iteradores
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 JavaScript Moderno - Instructor Emerson Galeano</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" class="hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Esperar a que el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Exercise functions
+        function runExercise1() {
+            const puntaje = 1000;
+            
+            if(puntaje == 1000) {
+                console.log("Si es igual!");
+                const resultado = "Si es igual!";
+                
+                const result = document.getElementById('result1');
+                result.innerHTML = `<strong>Puntaje:</strong> ${puntaje}<br><strong>Condición:</strong> puntaje == 1000<br><strong>Resultado:</strong> "${resultado}"<br><strong>En consola:</strong> Verás "Si es igual!"`;
+                result.classList.remove('hidden');
+            }
+        }
+        
+        function runExercise2() {
+            const edad = 18;
+            let resultado;
+            
+            if(edad >= 18) {
+                resultado = "Eres mayor de edad";
+                console.log(resultado);
+            } else {
+                resultado = "Eres menor de edad";
+                console.log(resultado);
+            }
+            
+            const result = document.getElementById('result2');
+            result.innerHTML = `<strong>Edad:</strong> ${edad}<br><strong>Condición:</strong> edad >= 18<br><strong>Resultado:</strong> "${resultado}"<br><strong>En consola:</strong> Verás "${resultado}"`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise3() {
+            const nota = 85;
+            let resultado;
+            
+            if(nota >= 90) {
+                resultado = "Excelente";
+                console.log(resultado);
+            } else if(nota >= 80) {
+                resultado = "Bueno";
+                console.log(resultado);
+            } else {
+                resultado = "Regular";
+                console.log(resultado);
+            }
+            
+            const result = document.getElementById('result3');
+            result.innerHTML = `<strong>Nota:</strong> ${nota}<br><strong>Condiciones:</strong> >=90, >=80, else<br><strong>Resultado:</strong> "${resultado}"<br><strong>En consola:</strong> Verás "${resultado}"`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise4() {
+            const edad = 20;
+            const mensaje = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+            
+            console.log(mensaje);
+            
+            const result = document.getElementById('result4');
+            result.innerHTML = `<strong>Edad:</strong> ${edad}<br><strong>Operador ternario:</strong> edad >= 18 ? "Mayor" : "Menor"<br><strong>Resultado:</strong> "${mensaje}"<br><strong>En consola:</strong> Verás "${mensaje}"`;
+            result.classList.remove('hidden');
+        }
+        
+        function runExercise5() {
+            const dia = "lunes";
+            let resultado;
+            
+            switch(dia) {
+                case "lunes":
+                    resultado = "Inicio de semana";
+                    break;
+                case "viernes":
+                    resultado = "Fin de semana";
+                    break;
+                case "sabado":
+                case "domingo":
+                    resultado = "Fin de semana";
+                    break;
+                default:
+                    resultado = "Día normal";
+            }
+            
+            console.log(resultado);
+            
+            const result = document.getElementById('result5');
+            result.innerHTML = `<strong>Día:</strong> "${dia}"<br><strong>Estructura:</strong> switch(dia)<br><strong>Resultado:</strong> "${resultado}"<br><strong>En consola:</strong> Verás "${resultado}"`;
+            result.classList.remove('hidden');
+        }
+        
+        function validarEdad() {
+            const edadInput = document.getElementById('edadInput').value;
+            
+            if (!edadInput) {
+                alert('Por favor ingresa una edad');
+                return;
+            }
+            
+            const edad = parseInt(edadInput);
+            let resultado;
+            let categoria;
+            
+            if (isNaN(edad) || edad < 0) {
+                resultado = "Edad inválida";
+                categoria = "error";
+            } else if (edad < 13) {
+                resultado = "Eres un niño";
+                categoria = "niño";
+            } else if (edad < 18) {
+                resultado = "Eres un adolescente";
+                categoria = "adolescente";
+            } else if (edad < 65) {
+                resultado = "Eres un adulto";
+                categoria = "adulto";
+            } else {
+                resultado = "Eres un adulto mayor";
+                categoria = "adulto mayor";
+            }
+            
+            console.log(`Edad: ${edad} - ${resultado}`);
+            
+            const result = document.getElementById('edadResult');
+            result.innerHTML = `<strong>Edad ingresada:</strong> ${edad}<br><strong>Categoría:</strong> ${categoria}<br><strong>Resultado:</strong> ${resultado}<br><strong>En consola:</strong> Verás el resultado completo`;
+            result.classList.remove('hidden');
+            
+            // Clear input
+            document.getElementById('edadInput').value = '';
+        }
+        
+        // Load original exercises
+        console.log('=== Cargando ejercicios originales ===');
+        }); // Cerrar DOMContentLoaded listener
+    </script>
+    
+    <!-- Original exercise scripts -->
+    <script>
+        // Scripts integrados directamente en el HTML
+        console.log('=== Cargando ejercicios originales ===');
+    </script>
+    
+</body>
+</html>
